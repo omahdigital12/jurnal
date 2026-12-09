@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jurnal-mengajar-v2';
+const CACHE_NAME = 'jurnal-mengajar-v2.1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
