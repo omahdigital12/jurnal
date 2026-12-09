@@ -1,7 +1,7 @@
 {
-  "name": "SIM-JURNAL SMP Negeri 12 Pekalongan",
-  "short_name": "Jurnal SMPN 12",
-  "description": "Sistem Informasi Jurnal Mengajar & Presensi Kelas SMP Negeri 12 Pekalongan",
+  "name": "JURNAL MENGAJAR",
+  "short_name": "Jurnal Mengajar",
+  "description": "Jurnal Kegiatan Mengajar Guru",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
