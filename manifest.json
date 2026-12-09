@@ -1,0 +1,26 @@
+{
+  "name": "SIM-JURNAL SMP Negeri 12 Pekalongan",
+  "short_name": "Jurnal SMPN 12",
+  "description": "Sistem Informasi Jurnal Mengajar & Presensi Kelas SMP Negeri 12 Pekalongan",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#172554",
+  "theme_color": "#172554",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
