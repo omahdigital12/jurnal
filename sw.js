@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sim-jurnal-smpn12-v1';
+const CACHE_NAME = 'jurnal-mengajar-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
