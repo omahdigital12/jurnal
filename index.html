@@ -179,7 +179,7 @@
     <div id="app-shell" class="mx-auto w-full max-w-[480px] min-h-screen bg-slate-50 shadow-2xl relative flex flex-col border-x border-slate-200">
 
         <!-- =============================================================
-             HALAMAN LOGIN SMP NEGERI 12 PEKALONGAN
+             HALAMAN LOGIN
              ============================================================= -->
         <section id="login-view" class="flex-1 flex flex-col justify-between p-4 sm:p-5 bg-gradient-to-b from-blue-950 via-blue-900 to-slate-100">
             
@@ -195,7 +195,7 @@
                     <span id="cloud-status-text">Menghubungkan Cloud...</span>
                 </div>
                 <h1 class="text-xl font-extrabold tracking-tight">JURNAL MENGAJAR</h1>
-                <p id="login-school-name" class="text-blue-100 font-bold text-xs tracking-wide uppercase mt-0.5">SMP Negeri 12 Pekalongan</p>
+                <p id="login-school-name" class="text-blue-100 font-bold text-xs tracking-wide uppercase mt-0.5">Nama Sekolah Anda</p>
                 <p id="login-school-ta" class="text-blue-200/85 text-[12px] mt-0.5">Tahun Pelajaran 2026/2027</p>
             </div>
 
@@ -254,12 +254,12 @@
                 <form id="form-login-nip" class="hidden space-y-3">
                     <div>
                         <label for="input-nip-field" class="block text-xs font-bold text-slate-700 mb-1">Nomor Induk Pegawai (18 Digit NIP)</label>
-                        <input type="text" id="input-nip-field" inputmode="numeric" placeholder="Contoh: 197909292006042013"
+                        <input type="text" id="input-nip-field" inputmode="numeric" placeholder="Contoh: 198001012005011001"
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
                         <p class="text-[10px] text-slate-400 mt-1">Guru Non-NIP silakan gunakan tab <strong>Pilih Nama</strong>.</p>
                     </div>
 
-                    <!-- Pilihan jika NIP cocok dengan 2 akun (199304202022211008) -->
+                    <!-- Pilihan jika NIP cocok dengan lebih dari 1 akun -->
                     <div id="duplicate-nip-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-2.5 space-y-1.5">
                         <p class="text-[11px] font-bold text-amber-900">NIP ini terdaftar atas 2 nama guru. Pilih akun Anda:</p>
                         <div id="duplicate-nip-options" class="space-y-1"></div>
@@ -323,7 +323,7 @@
 
             <!-- Footer -->
             <div class="text-center pt-3 pb-1">
-                <p id="login-footer-text" class="text-[11px] text-slate-500 font-medium">Dinas Pendidikan Kota Pekalongan • 14 Rombel</p>
+                <p id="login-footer-text" class="text-[11px] text-slate-500 font-medium">Sistem Jurnal Mengajar Digital</p>
             </div>
         </section>
 
@@ -862,7 +862,7 @@
 
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Instansi</label>
-                                    <input type="text" id="adm-kop-pemerintah" placeholder="Contoh: PEMERINTAH KOTA PEKALONGAN"
+                                    <input type="text" id="adm-kop-pemerintah" placeholder="Contoh: PEMERINTAH KOTA/KABUPATEN"
                                         class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                 </div>
 
@@ -874,26 +874,32 @@
 
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Satuan Pendidikan (Nama Sekolah)</label>
-                                    <input type="text" id="adm-nama-sekolah" required placeholder="Contoh: SMP Negeri 12 Pekalongan"
+                                    <input type="text" id="adm-nama-sekolah" required placeholder="Contoh: SMP Negeri 1 Merah Putih"
                                         oninvalid="this.closest('details')?.setAttribute('open','')"
                                         class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                 </div>
 
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Alamat</label>
-                                    <input type="text" id="adm-kop-alamat" placeholder="Contoh: Jl. Pantaisari 2 Kota Pekalongan"
+                                    <input type="text" id="adm-kop-alamat" placeholder="Contoh: Jl. Nusantara 17"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Kota / Kabupaten</label>
+                                    <input type="text" id="adm-kop-kota" placeholder="Contoh: Semarang"
                                         class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Telp</label>
-                                        <input type="text" id="adm-kop-telp" placeholder="Contoh: (0285) 427149"
+                                        <input type="text" id="adm-kop-telp" placeholder="Contoh: (0285) 427777"
                                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                     </div>
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Kode Pos</label>
-                                        <input type="text" id="adm-kop-kodepos" placeholder="Contoh: 51141"
+                                        <input type="text" id="adm-kop-kodepos" placeholder="Contoh: 51111"
                                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                     </div>
                                 </div>
@@ -901,12 +907,12 @@
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Email</label>
-                                        <input type="text" id="adm-kop-email" placeholder="Contoh: smpn12pekalongan@gmail.com"
+                                        <input type="text" id="adm-kop-email" placeholder="Contoh: emailsekolah@gmail.com"
                                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                     </div>
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Website</label>
-                                        <input type="text" id="adm-kop-website" placeholder="Contoh: http://smpn12pekalongan.sch.id"
+                                        <input type="text" id="adm-kop-website" placeholder="Contoh: http://websitesekolah.sch.id"
                                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                     </div>
                                 </div>
@@ -1273,7 +1279,7 @@
     <div class="flex items-start gap-3">
         <img src="./icon-192.png" alt="Logo Aplikasi" class="w-11 h-11 rounded-xl bg-white p-1 shrink-0">
         <div class="flex-1 min-w-0">
-        <h4 class="font-bold text-sm text-white">Pasang JURNAL MENGAJAR</h4>
+        <h4 class="font-bold text-sm text-white">Pasang Jurnal Mengajar</h4>
         <p id="pwa-install-desc" class="text-xs text-blue-200 mt-0.5 leading-relaxed">
             Instal aplikasi di layar utama untuk akses lebih cepat dan tampilan layar penuh.
         </p>
@@ -1290,7 +1296,7 @@
     </div>
 
     <!-- =================================================================
-         AREA CETAK RESMI SMP NEGERI 12 PEKALONGAN (@media print)
+         AREA CETAK RESMI (@media print)
          ================================================================= -->
     <div id="print-area" class="hidden print:block" style="font-family: Arial, Helvetica, sans-serif; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
         <!-- KOP SURAT DINAMIS DARI MENU ADMIN -->
@@ -1298,45 +1304,21 @@
             <!-- Wadah Logo KOP (Gambar Upload Admin atau Logo Bawaan) -->
             <div style="width: 84px; flex-shrink: 0; display: flex; justify-content: center; align-items: center; padding-left: 6px;">
                 <img id="print-kop-logo-img" src="" alt="Logo Sekolah" style="display: none; max-width: 72px; max-height: 84px; object-fit: contain;">
-                <svg id="print-kop-logo-svg" width="68" height="82" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <clipPath id="pekalongan-shield">
-                            <path d="M 8 22 L 92 22 L 92 74 Q 92 103 50 116 Q 8 103 8 74 Z"/>
-                        </clipPath>
-                    </defs>
-                    <path d="M 8 22 L 8 6 L 20 6 L 20 11 L 29 11 L 29 6 L 41 6 L 41 11 L 59 11 L 59 6 L 71 6 L 71 11 L 80 11 L 80 6 L 92 6 L 92 22 Z" fill="#c7d2bc" stroke="#1e293b" stroke-width="1.5"/>
-                    <line x1="8" y1="15" x2="92" y2="15" stroke="#475569" stroke-width="0.9"/>
-                    <path d="M 45 22 L 45 14 Q 50 11 55 14 L 55 22 Z" fill="#1e293b"/>
-                    <g clip-path="url(#pekalongan-shield)">
-                        <rect x="0" y="20" width="100" height="100" fill="#fff200"/>
-                        <polygon points="8,98 92,28 92,120 8,120" fill="#1e40af"/>
-                        <path d="M 32 95 Q 45 91 58 95 T 84 95" fill="none" stroke="#93c5fd" stroke-width="1.2"/>
-                        <path d="M 45 80 Q 58 76 71 80 T 92 80" fill="none" stroke="#93c5fd" stroke-width="1.2"/>
-                        <ellipse cx="64" cy="100" rx="7" ry="2.2" fill="#ffffff"/>
-                        <ellipse cx="75" cy="86" rx="7" ry="2.2" fill="#ffffff"/>
-                        <g transform="rotate(-40 42 54)">
-                            <rect x="16" y="48" width="44" height="11" rx="5" fill="#84cc16" stroke="#365314" stroke-width="1.3"/>
-                            <path d="M 56 47 Q 72 45 76 53.5 Q 68 61 55 59 Z" fill="#f97316" stroke="#9a3412" stroke-width="1.2"/>
-                        </g>
-                        <polygon points="4,86 88,16 96,28 12,98" fill="#d97706" stroke="#451a03" stroke-width="1.4"/>
-                        <g fill="#fef08a" stroke="#78350f" stroke-width="0.9">
-                            <circle cx="22" cy="80" r="5.5"/><circle cx="36" cy="68" r="5.5"/><circle cx="50" cy="56" r="5.5"/><circle cx="64" cy="44" r="5.5"/><circle cx="78" cy="32" r="5.5"/>
-                        </g>
-                    </g>
-                    <path d="M 8 22 L 92 22 L 92 74 Q 92 103 50 116 Q 8 103 8 74 Z" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                <svg id="print-kop-logo-svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="1.6" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                 </svg>
             </div>
 
             <!-- Blok Teks Identitas KOP -->
             <div style="flex: 1; text-align: center; padding-right: 40px; line-height: 1.25;">
-                <div style="font-size: 14.5px; font-weight: 400; text-transform: uppercase;" id="print-kop-pemerintah">PEMERINTAH KOTA PEKALONGAN</div>
+                <div style="font-size: 14.5px; font-weight: 400; text-transform: uppercase;" id="print-kop-pemerintah">PEMERINTAH KABUPATEN / KOTA</div>
                 <div style="font-size: 14.5px; font-weight: 400; text-transform: uppercase;" id="print-kop-dinas">DINAS PENDIDIKAN</div>
-                <div style="font-size: 18.5px; font-weight: 800; text-transform: uppercase; line-height: 1.2; margin: 1px 0;" id="print-kop-sekolah">SMP NEGERI 12 PEKALONGAN</div>
+                <div style="font-size: 18.5px; font-weight: 800; text-transform: uppercase; line-height: 1.2; margin: 1px 0;" id="print-kop-sekolah">NAMA SEKOLAH ANDA</div>
                 <div style="font-size: 8.5px; font-weight: 400; margin-top: 2px;" id="print-kop-alamat-line">
-                    Jl. Pantaisari 2 Kota Pekalongan Telp. (0285) 427149 Kode Pos 51141
+                    Alamat Sekolah Telp. (0000) 000000 Kode Pos 00000
                 </div>
                 <div style="font-size: 8.5px; font-weight: 400;" id="print-kop-kontak-line">
-                    Email: smpn12pekalongan@gmail.com Website: http://smpn12pekalongan.sch.id
+                    Email: emailsekolah@gmail.com Website: https://websitesekolah.sch.id
                 </div>
             </div>
         </div>
@@ -1399,65 +1381,32 @@
         // 1. DATA MASTER DEFAULT (UNTUK SEEDING AWAL JIKA NODE KOSONG)
         // =============================================================
         const DEFAULT_SCHOOL_INFO = {
-            pemerintah: "PEMERINTAH KOTA PEKALONGAN",
+            pemerintah: "PEMERINTAH KABUPATEN / KOTA",
             dinas: "DINAS PENDIDIKAN",
-            namaSekolah: "SMP Negeri 12 Pekalongan",
-            kopAlamat: "Jl. Pantaisari 2 Kota Pekalongan",
-            kopTelp: "(0285) 427149",
-            kopKodePos: "51141",
-            kopEmail: "smpn12pekalongan@gmail.com",
-            kopWebsite: "http://smpn12pekalongan.sch.id",
+            namaSekolah: "Nama Sekolah Anda",
+            kopAlamat: "Jl. Pendidikan No. 1",
+            kopTelp: "(0000) 000000",
+            kopKodePos: "00000",
+            kopEmail: "info@sekolah.sch.id",
+            kopWebsite: "https://sekolah.sch.id",
             kopLogoBase64: "",
-            kota: "Kota Pekalongan",
+            kota: "Nama Kota",
             tahunPelajaran: "2026/2027",
             semester: "Ganjil",
-            kepalaSekolahNama: "Ikasari Dewi, S.Si., M.Pd.",
-            kepalaSekolahNip: "19790929 200604 2 013",
+            kepalaSekolahNama: "Nama Kepala Sekolah, M.Pd.",
+            kepalaSekolahNip: "19800101 200501 1 001",
             defaultGuruPass: "123456",
             adminPass: "admin123"
         };
 
         const DEFAULT_TEACHERS = [
-            { id: 'KS01', nama: 'Ikasari Dewi, S.Si., M.Pd.', nip: '197909292006042013', nipFormatted: '19790929 200604 2 013', role: 'kepsek', mapel: 'Kepala Sekolah', password: '123456' },
-            { id: 'KR01', nama: 'Saumi, S.Ag.', nip: '197212251998022003', nipFormatted: '19721225 199802 2 003', role: 'waka', mapel: 'PAI dan BP', password: '123456' },
-            { id: 'G01', nama: 'Mohammad Syafii, S.Pd.I', nip: '199112262019031003', nipFormatted: '19911226 201903 1 003', role: 'guru', mapel: 'PAI dan BP', password: '123456' },
-            { id: 'G02', nama: 'Sapta Ratna Sari, S.Pd.', nip: '197202182006042008', nipFormatted: '19720218 200604 2 008', role: 'guru', mapel: 'Pendidikan Pancasila', password: '123456' },
-            { id: 'G03', nama: 'Yuliyanti, S.Pd.', nip: '199304202022211008', nipFormatted: '19930420 202221 1 008', role: 'guru', mapel: 'Bahasa Indonesia', password: '123456' },
-            { id: 'G04', nama: 'Asmaul Khusna, S.Pd.', nip: '198404232021212001', nipFormatted: '19840423 202121 2 001', role: 'guru', mapel: 'Bahasa Indonesia', password: '123456' },
-            { id: 'G05', nama: 'Eka Mahardika, S.Pd.', nip: '199610222023211001', nipFormatted: '19961022 202321 1 001', role: 'guru', mapel: 'Bahasa Indonesia', password: '123456' },
-            { id: 'G06', nama: 'Dra. Irma Hayati', nip: '197003231998022005', nipFormatted: '19700323 199802 2 005', role: 'guru', mapel: 'Bahasa Inggris', password: '123456' },
-            { id: 'G07', nama: 'Ari Ika Mulyanti, S.Pd.', nip: '197806222008012011', nipFormatted: '19780622 200801 2 011', role: 'guru', mapel: 'Bahasa Inggris', password: '123456' },
-            { id: 'G08', nama: 'Kukuh Prabowo, S.Pd', nip: '196812281991031008', nipFormatted: '19681228 199103 1 008', role: 'guru', mapel: 'Matematika', password: '123456' },
-            { id: 'G09', nama: 'Sujatmo, S.Pd.', nip: '196807082002121005', nipFormatted: '19680708 200212 1 005', role: 'guru', mapel: 'Matematika', password: '123456' },
-            { id: 'G10', nama: 'Ratnaningsih, S.Pd. Fis.', nip: '196803311991032010', nipFormatted: '19680331 199103 2 010', role: 'guru', mapel: 'IPA', password: '123456' },
-            { id: 'G11', nama: 'Triyanti Marfiana, S.Pd.', nip: '197804062007012011', nipFormatted: '19780406 200701 2 011', role: 'guru', mapel: 'IPA', password: '123456' },
-            { id: 'G12', nama: 'Eny Marheni, S.Pd.', nip: '197810222007012008', nipFormatted: '19781022 200701 2 008', role: 'guru', mapel: 'IPS', password: '123456' },
-            { id: 'G13', nama: 'Rukma Pietriya Engel', nip: '', nipFormatted: 'Non-NIP', role: 'guru', mapel: 'IPS', password: '123456' },
-            { id: 'G14', nama: 'Laksanti Uji Pitajeng, M.Pd.', nip: '197606012007012015', nipFormatted: '19760601 200701 2 015', role: 'guru', mapel: 'Prakarya', password: '123456' },
-            { id: 'G15', nama: 'Fonny Arista, S.Pd.', nip: '198809022022212011', nipFormatted: '19880902 202221 2 011', role: 'guru', mapel: 'Seni Budaya', password: '123456' },
-            { id: 'G16', nama: 'Khaerul Umam, S.Pd.', nip: '199210292023211008', nipFormatted: '19921029 202321 1 008', role: 'guru', mapel: 'PJOK', password: '123456' },
-            { id: 'G17', nama: 'Fahmi Arsyada, S.Kom.', nip: '199304202022211008', nipFormatted: '19930420 202221 1 008', role: 'guru', mapel: 'Informatika', password: '123456' },
-            { id: 'G18', nama: 'Moh. Khairul Umam', nip: '', nipFormatted: 'Non-NIP', role: 'guru', mapel: 'Informatika', password: '123456' },
-            { id: 'G19', nama: 'Hayyun Rosadha, S.Pd.', nip: '198810102011011004', nipFormatted: '19881010 201101 1 004', role: 'guru', mapel: 'Bahasa Jawa', password: '123456' },
-            { id: 'G20', nama: 'Amie Oktiningsih P.', nip: '197710252010012008', nipFormatted: '19771025 201001 2 008', role: 'guru', mapel: 'Bimbingan Konseling', password: '123456' },
-            { id: 'G21', nama: 'M. Arif Usadha, S.Pd.', nip: '196805112007011021', nipFormatted: '19680511 200701 1 021', role: 'guru', mapel: 'Bimbingan Konseling', password: '123456' }
+            { id: 'KS01', nama: 'Nama Kepala Sekolah, M.Pd.', nip: '198001012005011001', nipFormatted: '19800101 200501 1 001', role: 'kepsek', mapel: 'Kepala Sekolah', password: '123456' },
+            { id: 'KR01', nama: 'Nama Waka Kurikulum, S.Pd.', nip: '198202022006042002', nipFormatted: '19820202 200604 2 002', role: 'waka', mapel: 'Matematika', password: '123456' },
+            { id: 'G01', nama: 'Guru Contoh, S.Pd.', nip: '199003032019031003', nipFormatted: '19900303 201903 1 003', role: 'guru', mapel: 'Bahasa Indonesia', password: '123456' }
         ];
 
         const DEFAULT_STUDENTS = {
-            "VII A": ["Adinda Pertiwi","Agustia Asofa","Alindra Al Ghozali","Alisha Fajri Annada","Andhika Eka Falerian","Carollina Arsanti","Clarissa Desiara Furanta Aditama","Febriant Aidan Syahm","Gladis Rinn Amanda","Hielzya Nadhifa Fladea","Julia Ramadani","Kevin Faizal Ahmad","Kholifahtul Lutfiyah","Marsya Alvita","Mohammad Faqih Firmansyah","Muhamad Rakha","Muhammad Abidzar Al Ghifari","Muhammad Ikhsan Pambudi","Muhammad Nasrul Ibad","Muhammad Rafa","Naura Anindya Azzahra","Putri Viona","Qieyra Idip Hanum","Roro Putri Kinasih","Rosyied Aditya","Sheina Marsya Adieba","Syafika Mutiara Anisa'","Syafira Arlita","Wahyu Dwi Riyanto","Yanuar Agung Prasetyo","Zadiya Lailul 'Azeef","Zaki Alvino Rossi"],
-            "VII B": ["Adi Juniarto","Ahmad Effendi Maulana","Aisyah Kayla Meiliva","Bagus Satria Febrian","Bima Bagas Prayoga","Chelsi Dian Listiani","Dzakira Thalitha Zahra","Elfira Chairul Nisa","Fina Subulus Salamah","Habib As'Ad Nadhilfuadi","Ismail Ahmadi","Jasika Kanza Azara","Kevin Fadillah Pratama","Miftah Farid Ramadani","Monalisa","Muhammad Akhsan Arya Syaqi","Muhammad Bilal Rizqy Setiawan","Muhammad Firas Naufal","Muhammad Ramzi","Nasirudin Abi Yusuf Al Khabsi","Naura Indriana","Nelly Agustin","Okta Widi Ananta","Puput Krisdianti","Putri Lestari","Rayhana Adhwa Calia","Rifki Setiawan","Rino Maulana Saputra","Sakinah Azzahra","Yusuf Bagus Prakoso","Zahra Aulia Oktaviani","Zidna Ilma Amelia"],
-            "VII C": ["Aditya Nur Syahputra","Anggun Aisyah","Anir Malika Arsyi","Dava Al Akbar","Devita Anggreani","Eva Fitri Anggraeni","Falis Fiki Saputra","Farah Ika Mirzani","Fatimah Az-Zahra","Fatimahtun Aisyah","Firli Cantika","Ghossan Alif Altintop","Guntur Septian D.Lay","Indra Dwi Setiawan","Jenita Saputri","Kevin Hendrian Saputra","Luthfia Zahra Thalitha","M. Syarif Safi","Muhammad Alif Az Zukhruf","Muhammad Hafidzun Jiddan","Muhammad Zildan Firlana","Nasya Fadhilah Masayu","Naura Aulia Rahma","Nur Rifki Namizan","Restu Prawira Alamsyah","Roudhotul Faizah","Salsabila Safinatunnajah","Sirojul Huda","Tiara Tri Aulia","Toriq Syafikri","Zahra Khairunisa Safitri","Zaskia Ramadhani"],
-            "VII D": ["Abittah Aidah","Agam Abdilah Syahputra","Alfi Khoirul Khaq","Alia Sadrina","Alisha Rusyda","Ashfa Syakira","Aska Putra Rayhan","Bunga Tania","Danial Haqy","Fatimah Tus Zaroh","Fauziatul Azkiya","Friska Ayu Febriani","Ibrahim Zahidan Ramadhani","Jihan Talita Ulfa","Latifah Isnaini Maulidah","Lintang Rajwaa Arraszi","M Syarif Sadun","M. Umar Asshobri","Mega Meliani Marsya","Muhammad Ammar","Muhammad Davin","Muhammad Khoirul Yasir","Nazril Ramadhani Kurniawan","Revan Septiawan","Sugeng Santoso","Talita Azalia","Vinka Verina","Viska Oktaviana","Wahyu Hidayah"],
-            "VII E": ["Alifah Asna Arsyila","Andika Putra Al Haki","Anita Kurnia","Bayu Aryasatya Bayanaka","Bayu Fatir Wibowo","Devita Septiani","Dwi Febrian Anugrah Pratama","Fakhira Shakila Oktaviani","Hernando Harvey Pallazo","Khanza Aulia Humaira","Kiran Naura Fitrah","Lulu'Ul Ma'Sumah Nadhifa","M. Hakan Hasby","M. Syafiq Ahnaf","Muhamad Falaq","Muhamad Tsabit Al Fata","Muhammad Daffa Pratama","Muhammad Nizam Tian Afani","Muhammad Okta Anugrah","Muhammad Zimam Afada","Mukhamad Okazka Habiby","Nabila Afika Sari","Nathasya Oktaviana Sefiandy","Risky Kenzo Alvaro","Riskyi Efendi","Siti Amanah","Syihab Arsyad Fariski","Veby Nur Khanafi","Velma Oszha Afifa","Viyas Saroh","Wisnu Adi Nugroho","Zifanna Khanza Putri"],
-            "VIII A": ["Afiqa Septia Ningrum","Akhmal Ghulan Fadhil","Aldi Syahputra","Alif Putra Pratama","Arsya Putriana Musthofa","Aslaa Dawn Nachwat","Aulia Zahra Ramadhani Fr","Cermat Furqon","Citra Dewi Kirana","Dafa Rifkianu","Deni Pratama","Dewi Ainur","Fristy Agustina Ramadhani","Galang Pratama Ramadhan","Hania Syakira","Irene Nafisa","Leni Azizah","Muhammad Hisyam","Muhammad Rasya Raditya","Muhammad Rizky Fadillah","Muhammad Said","Musthofa Zakaria","Navis Ilham Ashil","Nisa Nabilah Syifa","Queensa Yuanita Febyola","Rendika Ramadhan Pratama","Rizky Zaenal Aprilliano","Sela Putri","Widia Sri Lestari","Yusuf Syahputra","Zulfan Unggul Putra"],
-            "VIII B": ["Alifa Dwi Syafira","Aqiz Sabda Iaganta","Ajeng Stifani","Bintang Prayoga","Daffa Risqi Atmajaya","Febi Lestari","Hafitz Chairi Imam","Ibnu Husain","Kiki Riszana","Kirana Arzara","M.Tristan Ikander Hemowo","Mochamad Rifa'i","Mohamad Farel Alfanzah","Mohammad Ardiansyah","Muhammad Arga Prayoga","Muhammad Farhan Al Habsyi","Muhammad Qinan Al-Faiz","Nashif Ilham Ashil","Naura Nadhifah","Ni'matul Khasanah","Pipit Heppy Pixie","Putri Safira","Rafa Tri Setiawan","Rafika Khoirunnisa Azzahra","Raihan Ridho Kurniawan","Ratna Dewanti","Sadewa Dwi Prasetyo","Siti Humayra Ramadhani","Thalita Zalia Arifady","Widayat Nur Cahaya"],
-            "VIII C": ["Ahmad Roykhan","Aisyah Farhana","Akbar Rohim","Armanda Sugiarto","Arya Dwi Saputra","Arya Wijayanto","Azriel Ivanes Sbastian","Danil Alfares","Dhanna Muydhistantra","Fahmi Frananda Raditiya","Galuh Febriyani","Ika Resti Avrilia","Innes Bilqis Agustin","Maulana Asrof","Mika Angelo","Mochamad Reno Ardiyansyah","Muhammad Azka Aldric","Muhammad Ibnu Avil","Muhammad Ibra Febriansyah","Muhammad Vian Nurahman","Putri Ardiyanti Az Zahra","Rifqi Setiya Pratama","Sahila Azzara","Sulton Arta Dinata","Syafira Septiani Putri","Tata Mega Aryani","Vina Rohmatul Maulia","Viora Putri Andhini","Yasmine Tiara Najwa","Zema Hawa Az Zahwa"],
-            "VIII D": ["Alaya Nasywa Maydina","Ardiansyah Putra Sumaryono","Ayu Ramadani","Bahirotu Faiqoh","Bahrel Aljabar","Devita Putri Maulida","Dhani Dinata","Dita Safina Azara","Eka Lali Aprilia","Fatma Mariska","Irfan Choirul Huda","Lintang Cahya Pertiwi","M. Gibran Syafiil Mubin","Muhamad Azzam","Muhammad Daffa Dhiya' Ulkhaq","Muhammad Raihan Al Habsyi","Muhammad Ridho","Muhammad Vian Assidiq","Muhammad Wendy Santoso","Muhammad Zidni Haffiyan","Nadya Apriliawati","Nadzril Ilham","Nafisa Dzakira","Najwa Silviani","Novel Isda Prasetyo","Nugi Prasetya","Restu Azhron Khaerunas","Revana Melisa Dewi Kirana","Rizky Dini Avrielya","Satria Hermanto"],
-            "VIII E": ["Ahmat Ilham Maulana","Andriyanto Ananda Pratama","Arkan Risqi","Chairul Iqbal","Devita Meisya Dwi Safara","Elmira Gadis Syahrina","Farel Dwi Aditia","Fatma Sukma Aryani","Fendika Agung Setio","Ferryl Putra Arisandi","Fika Efelin Angelia","Icha Febiani","Ika Putri Hanifa Al' Adafiyah","Khidr Khoerudin Barbarosa","M. Rafa Vairus Pratama","Mochammad Iyas Kurniawan","Muhammad Catur Adi Pamungkas","Nayla Istikharoh","Ozil Avidic","Petir Anggraeni","Rahajeng Nadaa Aprilia","Rama Aldy Saputra","Rena Septiani","Rena Zva Azahra","Riski Azhara Khaerunisa","Risvianti Khurota Ayun","Syeril Adinanta","Tiara Apriani","Tri Santoso","Zukhriyatul Hafidzah"],
-            "IX A": ["Aghisna Nur Isnaini","Angka Sari","Arsyil Fala Kasyifa","Atha Herlandian","Ayu Sekar Melati","Cinta Nihlatus Sania","Diny Febriani","Diva Anggraeni","Diva Dwi Febriah","Ellysa Munawaro Azzahro","Geisha Al Fareel","Krisna Ananda Saputra","M. Aristia Pratama","Muhammad Diego Aldinho","Muhammad Dzikrul Mudawam","Muhammad Labib","Muhammad Rizqi","Mukhtar Al-Fauzi","Nabila Putri R","Nabila Qonita","Nofan Yusuf Firgiawan","Nurul Jadid Haraz","Rara Nafila Anjani","Rava Dika Pratama","Sekar Melatiningrum","Shella Nur Azza","Shendy Arya Pratama","Shintya Salsa Bella","Tirza Auliya"],
-            "IX B": ["Anggun Azzahra Rizqiana","Azka Khalista Azzahra","Bagas Pradita","Dewi Fatimah","Ega Fabian Saputra","Eko Suryanto","Faiz Ardiansyah","Ikhfi Jilsya","Ilham Saputra","Listyo Bayu Nugroho","M. Syibra Farhan","Maulana Freditya","Muhammad Salman Al - Rafi","Muhammad Syafiq Habiburohman","Muhammad Yusuf Sanusi","Nandana Arkananta","Nelva Annisa Fitri","Putri Khumayroh","Rasha Aura Septiani","Ridho Aji Setiawan","Ririn Dwi Rahman","Safa Ul Alifina","Sakhira Azhara","Siti Nurul Khusna","Teguh Iman Satia","Tyas Nurkhalifah","Wulan Febriani","Zalsa Aulia Putri","Zeda Malika Farhan"],
-            "IX C": ["Abdul Ghaffar Taqiyyudin Al Fatir","Aditya Wardana","Ahmad Fadhil Ar Rafi","Alika Putri Awalia","Alissa Az-Zahra","Anggun Sya'bana","Arrynda Charyzia Charolyn","Bilkhaqi Prasetia","Dita Meliyana Garcia","Faturahman Febriansyah","Felisia Putri","Haifa Sukma Arba'atin","Iklil Yasin Iqbal Setyo","Indah Melati","Iqbal Kurniawan","Jayyidah Asna","Kevin Panca I.S","M. Andika Pratama Kurniawan","Marwan Egi A","Mochammad Rajes Raditya","Muhammad Taufik","Muhammad Dava Aprilian","Natasya Putri Raysa","Nur Ibnatis Tsalatsa","Qonitah Alya Syifa","Reza Bayu Bakhtiar","Rifano Fahreza","Satria Pratama Putra Artikno","Tesa Amelia","Tirani Dwi Santang"],
-            "IX D": ["Angga Indra Ramadhan","Anisa Anggraeni","Anita Sanjaya","Arjunanto","Atiqoh","Aulia Ananda Saputra","Desta Trihandoyo","Diana Ratih Wulandari","Fais Saifullah","Fazza Tsabitah","Kirana Saputri","M. Affandi Afham","Mohammad Tegar Santoso","Moza Aninda Syakila","Muhammad Basyir","Najwa Kamelia","Nino Firmansyah","Nova Nurmina Nida","Rachmat Hidayat","Raditya Yulianto","Retno Windia Putri","Reza Agung Saputra","Sabrina Hasna Salsa Sabilla","Tasya Septya Saputri","Taufiq Ismak Ristandi","Trisna Ayu","Wahyu Kusuma","Tri Widyawati","Willy Galang Bahtiar","Wulan Ramadani","Zaenal Arifin"]
+            "VII A": ["Siswa Contoh 1", "Siswa Contoh 2", "Siswa Contoh 3"]
         };
 
         const MASTER_PERIODS = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -1694,7 +1643,7 @@
 
             document.getElementById('login-school-name').textContent = info.namaSekolah;
             document.getElementById('login-school-ta').textContent = `Tahun Pelajaran ${info.tahunPelajaran}`;
-            document.getElementById('login-footer-text').textContent = `SMP Negeri 12 Pekalongan • ${classCount} Rombel`;
+            document.getElementById('login-footer-text').textContent = `${info.namaSekolah} • ${classCount} Rombel`;
             document.getElementById('login-default-pass-info').innerHTML = `Password default adalah <strong class="font-mono bg-white px-1.5 py-0.5 rounded border border-blue-200">${escapeHTML(info.defaultGuruPass)}</strong>. Demi keamanan akun, silakan segera ganti password setelah berhasil masuk.`;
 
             const ksTaBadge = document.getElementById('ks-ta-badge');
@@ -1993,7 +1942,7 @@
                 document.getElementById('login-pass-nip').value = '';
                 completeUserLogin(matches[0]);
             } else {
-                // NIP kembar (misal 199304202022211008) -> tampilkan pilihan nama & verifikasi password akun terpilih
+                // NIP kembar -> tampilkan pilihan nama & verifikasi password akun terpilih
                 dupBox.classList.remove('hidden');
                 dupOptions.innerHTML = matches.map(m => `
                     <button type="button" onclick="verifyDuplicateNipAccount('${m.id}')"
@@ -2474,7 +2423,7 @@
                 else if (st === 'I') { izin++; absentList.push({ nama: name, status: 'I' }); }
                 else if (st === 'A') { alpha++; absentList.push({ nama: name, status: 'A' }); }
             });
-            const recordId = editId || ('jrn_smp12_' + Date.now());
+            const recordId = editId || ('jrn_' + Date.now());
             const existingRecord = editId ? allJournals.find(j => j.id === editId) : null;
 
             const payload = {
@@ -3059,6 +3008,7 @@
             document.getElementById('adm-kop-kodepos').value = info.kopKodePos ?? '';
             document.getElementById('adm-kop-email').value = info.kopEmail ?? '';
             document.getElementById('adm-kop-website').value = info.kopWebsite ?? '';
+            document.getElementById('adm-kop-kota').value = info.kota ?? '';
             pendingKopLogoBase64 = null;
             updateAdminKopLogoPreview(info.kopLogoBase64 || '');
             document.getElementById('adm-kepsek-nama').value = info.kepalaSekolahNama || '';
@@ -3283,6 +3233,7 @@
                 kopKodePos: document.getElementById('adm-kop-kodepos').value.trim(),
                 kopEmail: document.getElementById('adm-kop-email').value.trim(),
                 kopWebsite: document.getElementById('adm-kop-website').value.trim(),
+                kota: document.getElementById('adm-kop-kota').value.trim(),
                 kopLogoBase64: finalKopLogo,
                 kepalaSekolahNama: newKepsekNama,
                 kepalaSekolahNip: newKepsekNip,
@@ -3589,7 +3540,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Backup_Database_SMPN12_Pekalongan_${getTodayStr()}.json`;
+            a.download = `Backup_Database_${(schoolConfig.schoolInfo.namaSekolah || 'Sekolah').replace(/\s+/g, '_')}_${getTodayStr()}.json`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -3712,11 +3663,10 @@
             docTitleEl.innerHTML = title;
             docTitleEl.style.lineHeight = '1.35';
 
-            document.getElementById('print-kepsek-jabatan').textContent = `Kepala ${info.namaSekolah || 'SMP Negeri 12 Pekalongan'}`;
-            document.getElementById('print-kepsek-nama').textContent = info.kepalaSekolahNama || 'Ikasari Dewi, S.Si., M.Pd.';
-            document.getElementById('print-kepsek-nip').textContent = `NIP. ${formatNipSpaced(info.kepalaSekolahNip || '197909292006042013')}`;
-
-            document.getElementById('print-kota-sign').textContent = info.kota || 'Kota Pekalongan';
+            document.getElementById('print-kepsek-jabatan').textContent = `Kepala ${info.namaSekolah || 'Sekolah'}`;
+            document.getElementById('print-kepsek-nama').textContent = info.kepalaSekolahNama || '-';
+            document.getElementById('print-kepsek-nip').textContent = info.kepalaSekolahNip ? `NIP. ${formatNipSpaced(info.kepalaSekolahNip)}` : 'NIP. -';
+            document.getElementById('print-kota-sign').textContent = info.kota || 'Tempat';
             document.getElementById('print-meta-left').innerHTML = metaLeft;
             document.getElementById('print-meta-right').innerHTML = metaRight;
             document.getElementById('print-sign-date').textContent = formatDateIndo(getTodayStr()).split(', ')[1] || getTodayStr();
@@ -4041,7 +3991,7 @@
             }
 
             // Jalankan saat halaman selesai dimuat
-            document.addEventListener('DOMContentLoaded', initPWA);
+            initPWA();
     </script>
 </body>
 </html>
