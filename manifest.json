@@ -1,7 +1,7 @@
 {
-  "name": "JURNAL MENGAJAR",
+  "name": "Jurnal Mengajar",
   "short_name": "Jurnal Mengajar",
-  "description": "Jurnal Kegiatan Mengajar Guru",
+  "description": "Sistem Informasi Jurnal Mengajar & Presensi Kelas Berbasis Web",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
