@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jurnal-mengajar-v2.1';
+const CACHE_NAME = 'jurnal-mengajar-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Strategi Network-First: ambil versi terbaru dari GitHub jika online, fallback ke cache jika offline
+  // Strategi Network-First: ambil versi terbaru jika online, fallback ke cache jika offline
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
