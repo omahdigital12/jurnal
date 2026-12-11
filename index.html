@@ -173,6 +173,61 @@
         </div>
     </div>
 
+    <!-- Modal Penawaran Upgrade Versi Pro -->
+    <div id="pro-upgrade-modal" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-indigo-100 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-800 text-white flex items-center justify-center shrink-0 shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <div>
+                        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">Fitur Khusus Pro</span>
+                        <h3 class="font-extrabold text-base text-slate-900 mt-0.5" id="pro-modal-feature-title">Akses Lisensi Sekolah</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeProUpgradeModal()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Fitur <strong id="pro-modal-feature-desc" class="text-slate-900">ini</strong> tersedia pada paket <strong>Lisensi Sekolah Pro</strong>. Satu kode lisensi berlaku untuk seluruh guru & pimpinan di sekolah Anda:
+            </p>
+
+            <ul class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px] shrink-0">✓</span>
+                    <span>Cetak Laporan Resmi PDF & Ekspor Excel (CSV)</span>
+                </li>
+                <li class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px] shrink-0">✓</span>
+                    <span>Dasbor Supervisi Kepala Sekolah Real-Time</span>
+                </li>
+                <li class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px] shrink-0">✓</span>
+                    <span>Monitoring Jam Kosong Waka Kurikulum</span>
+                </li>
+                <li class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px] shrink-0">✓</span>
+                    <span>Kustomisasi Logo & KOP Surat Sekolah</span>
+                </li>
+            </ul>
+
+            <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl p-2.5 text-[11px] text-indigo-950 leading-relaxed">
+                <strong>Cara Aktivasi:</strong> Hubungi penyedia aplikasi untuk mendapatkan <strong>Kode Lisensi Sekolah</strong>, lalu masukkan kode melalui <em>Panel Admin &rarr; Tab 4. Backup</em>.
+            </div>
+
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeProUpgradeModal()" class="flex-1 py-2.5 px-3 rounded-xl font-semibold text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    Nanti Saja
+                </button>
+                <button type="button" onclick="goToAdminLicenseActivation()" class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs bg-indigo-700 text-white hover:bg-indigo-800 shadow-sm transition">
+                    Masukkan Kode
+                </button>
+            </div>
+        </div>
+    </div>
     <!-- =================================================================
          SHELL APLIKASI MOBILE-FIRST (Max 480px di Desktop, Full di HP)
          ================================================================= -->
@@ -1458,6 +1513,10 @@
         };
         const LICENSE_SECRET_SALT = "JM_PRO_SALT_2026_#9921";
         const LICENSE_META_STORAGE_KEY = "jurnal_mengajar_lic_meta_v1";
+        const LOCAL_TRIAL_STORAGE_KEY = "jurnal_mengajar_trial_v1";
+        const TRIAL_DURATION_DAYS = 15;
+        let isTrialMode = false;
+        let trialDaysRemaining = 0;
 
         let centralLicenseApp = null;
         let centralRtdb = null;
@@ -1894,7 +1953,8 @@
                                 holidays: Array.isArray(data.scheduleSettings?.holidays) ? data.scheduleSettings.holidays : [],
                                 nonKbm: Array.isArray(data.scheduleSettings?.nonKbm) ? data.scheduleSettings.nonKbm : []
                             },
-                            license: data.license || null
+                            license: data.license || null,
+                            trial: data.trial || null
                         };
                         saveCaches();
                         await evaluateProStatus();
@@ -2254,6 +2314,36 @@
             document.getElementById('view-kepsek').classList.add('hidden');
             document.getElementById('view-kurikulum').classList.add('hidden');
             document.getElementById('view-admin').classList.add('hidden');
+
+            const oldLock = document.getElementById('pro-role-lock-card');
+            if (oldLock) oldLock.remove();
+
+            if ((mode === 'kepsek' || mode === 'waka') && !isProActive) {
+                const featureTitle = mode === 'kepsek'
+                    ? 'Dasbor Supervisi Kepala Sekolah'
+                    : 'Dasbor Monitoring Waka Kurikulum';
+                const extraHint = mode === 'waka'
+                    ? 'Anda tetap dapat menggunakan <strong>Mode Mengajar</strong> di tombol bagian atas untuk mengisi jurnal harian secara gratis.'
+                    : 'Hubungi Operator / Admin Sekolah untuk mengaktifkan Kode Lisensi Pro agar dasbor supervisi terbuka.';
+
+                const lockCard = document.createElement('div');
+                lockCard.id = 'pro-role-lock-card';
+                lockCard.className = 'p-5 m-4 bg-white rounded-3xl border border-indigo-100 shadow-sm text-center space-y-3';
+                lockCard.innerHTML = `
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 mx-auto flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase">Lisensi Pro Diperlukan</span>
+                    <h3 class="font-extrabold text-base text-slate-900">${featureTitle}</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">${extraHint}</p>
+                    <button type="button" onclick="requireProFeature('${featureTitle}')"
+                        class="w-full py-2.5 px-4 bg-indigo-700 hover:bg-indigo-800 text-white font-bold rounded-xl text-xs shadow-sm transition">
+                        Lihat Detail & Cara Aktivasi Pro
+                    </button>
+                `;
+                document.getElementById('main-app-view').appendChild(lockCard);
+                return;
+            }
 
             if (mode === 'guru') {
                 document.getElementById('view-guru').classList.remove('hidden');
@@ -3362,6 +3452,10 @@
         }
 
         window.handleKopLogoUpload = function(event) {
+            if (!requireProFeature('Kustomisasi Logo KOP Sekolah')) {
+                event.target.value = '';
+                return;
+            }
             const file = event.target.files?.[0];
             if (!file) return;
             if (!file.type.startsWith('image/')) {
@@ -3417,6 +3511,33 @@
             }
             schoolConfig.scheduleSettings.jpPerDay = jpPerDay;
 
+            const curInfo = schoolConfig.schoolInfo || DEFAULT_SCHOOL_INFO;
+            const newPemerintah = document.getElementById('adm-kop-pemerintah').value.trim();
+            const newDinas = document.getElementById('adm-kop-dinas').value.trim();
+            const newAlamat = document.getElementById('adm-kop-alamat').value.trim();
+            const newTelp = document.getElementById('adm-kop-telp').value.trim();
+            const newKodePos = document.getElementById('adm-kop-kodepos').value.trim();
+            const newEmail = document.getElementById('adm-kop-email').value.trim();
+            const newWebsite = document.getElementById('adm-kop-website').value.trim();
+
+            const isKopEdited = (
+                newPemerintah !== (curInfo.pemerintah ?? '') ||
+                newDinas !== (curInfo.dinas ?? '') ||
+                newAlamat !== (curInfo.kopAlamat ?? '') ||
+                newTelp !== (curInfo.kopTelp ?? '') ||
+                newKodePos !== (curInfo.kopKodePos ?? '') ||
+                newEmail !== (curInfo.kopEmail ?? '') ||
+                newWebsite !== (curInfo.kopWebsite ?? '') ||
+                pendingKopLogoBase64 !== null
+            );
+
+            if (!isProActive && isKopEdited) {
+                pendingKopLogoBase64 = null;
+                renderAdminDashboard();
+                requireProFeature('Kustomisasi KOP Surat & Logo Instansi');
+                return;
+            }
+
             const finalKopLogo = pendingKopLogoBase64 !== null
                 ? pendingKopLogoBase64
                 : (schoolConfig.schoolInfo.kopLogoBase64 || '');
@@ -3425,14 +3546,14 @@
                 ...schoolConfig.schoolInfo,
                 tahunPelajaran: document.getElementById('adm-tahun-pelajaran').value.trim(),
                 semester: document.getElementById('adm-semester').value,
-                pemerintah: document.getElementById('adm-kop-pemerintah').value.trim(),
-                dinas: document.getElementById('adm-kop-dinas').value.trim(),
+                pemerintah: newPemerintah,
+                dinas: newDinas,
                 namaSekolah: document.getElementById('adm-nama-sekolah').value.trim(),
-                kopAlamat: document.getElementById('adm-kop-alamat').value.trim(),
-                kopTelp: document.getElementById('adm-kop-telp').value.trim(),
-                kopKodePos: document.getElementById('adm-kop-kodepos').value.trim(),
-                kopEmail: document.getElementById('adm-kop-email').value.trim(),
-                kopWebsite: document.getElementById('adm-kop-website').value.trim(),
+                kopAlamat: newAlamat,
+                kopTelp: newTelp,
+                kopKodePos: newKodePos,
+                kopEmail: newEmail,
+                kopWebsite: newWebsite,
                 kota: document.getElementById('adm-kop-kota').value.trim(),
                 kopLogoBase64: finalKopLogo,
                 kepalaSekolahNama: newKepsekNama,
@@ -3718,6 +3839,7 @@
 
         // Admin Tab 4: Backup & Reset Tahun Pelajaran
         window.exportAllJournalsCSVAdmin = function() {
+            if (!requireProFeature('Ekspor Arsip Excel Semua Jurnal')) return;
             if (allJournals.length === 0) return showToast('Belum ada catatan jurnal untuk diunduh.', 'error');
             const headers = ['No', 'Tahun Pelajaran', 'Semester', 'Tanggal', 'Nama Guru', 'NIP', 'Kelas', 'Jam Ke', 'Mapel', 'Materi', 'Metode/Media', 'Hadir', 'Sakit', 'Izin', 'Alpha', 'Siswa Tidak Hadir', 'Catatan'];
             const rows = allJournals.map((j, i) => [
@@ -3889,6 +4011,7 @@
         }
 
         window.exportGuruCSV = function() {
+            if (!requireProFeature('Ekspor Excel (CSV) Jurnal Guru')) return;
             const list = getGuruFilteredJournals();
             if (list.length === 0) return showToast('Tidak ada data untuk diunduh.', 'error');
             const headers = ['No', 'Tanggal', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Materi Pembelajaran', 'Metode/Media', 'Hadir', 'Sakit', 'Izin', 'Alpha', 'Nama Siswa Tidak Hadir', 'Catatan'];
@@ -3902,6 +4025,7 @@
         };
 
         window.printGuruPDF = function() {
+            if (!requireProFeature('Cetak / Simpan PDF Jurnal Resmi')) return;
             const list = getGuruFilteredJournals();
             if (list.length === 0) return showToast('Tidak ada data untuk dicetak.', 'error');
             const info = schoolConfig.schoolInfo;
@@ -3936,6 +4060,7 @@
         };
 
         window.exportKepsekCSV = function() {
+            if (!requireProFeature('Ekspor Rekap Supervisi (CSV)')) return;
             const list = getKepsekDateFilteredJournals();
             if (list.length === 0) return showToast('Tidak ada data untuk diunduh.', 'error');
             const headers = ['No', 'Tanggal', 'Nama Guru', 'NIP', 'Kelas', 'Jam Ke', 'Mapel', 'Materi', 'Metode/Media', 'Hadir', 'Sakit', 'Izin', 'Alpha', 'Siswa Absen'];
@@ -3948,6 +4073,7 @@
         };
 
         window.printKepsekPDF = function() {
+            if (!requireProFeature('Cetak Laporan Supervisi PDF')) return;
             const list = getKepsekDateFilteredJournals();
             if (list.length === 0) return showToast('Tidak ada data untuk dicetak.', 'error');
             const info = schoolConfig.schoolInfo;
@@ -3986,6 +4112,7 @@
         };
 
         window.exportKurikulumCSV = function() {
+            if (!requireProFeature('Ekspor Rekap Monitoring Kelas (CSV)')) return;
             const targetDates = getKurikulumTargetDates();
             const activeDates = targetDates.filter(tgl => !getHolidayInfo(tgl).isHoliday);
             if (activeDates.length === 0) return showToast('Tanggal tersebut adalah Hari Libur.', 'info');
@@ -4017,6 +4144,7 @@
         };
 
         window.printKurikulumPDF = function() {
+            if (!requireProFeature('Cetak Jurnal Kelas Resmi (PDF)')) return;
             const targetDates = getKurikulumTargetDates();
             const activeDates = targetDates.filter(tgl => !getHolidayInfo(tgl).isHoliday);
             if (activeDates.length === 0) return showToast('Tidak ada hari KBM aktif pada periode tersebut.', 'info');
@@ -4276,6 +4404,21 @@
             return (hash >>> 0).toString(16);
         }
 
+        async function computeTrialSignature(subjectId, startedAt) {
+            const raw = `TRIAL|${String(subjectId).trim()}|${String(startedAt)}|${LICENSE_SECRET_SALT}`;
+            if (window.crypto && window.crypto.subtle) {
+                const msgBuffer = new TextEncoder().encode(raw);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let hash = 2166136261;
+            for (let i = 0; i < raw.length; i++) {
+                hash ^= raw.charCodeAt(i);
+                hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
+            }
+            return (hash >>> 0).toString(16);
+        }
+
         function getLicenseMeta() {
             try {
                 return JSON.parse(localStorage.getItem(LICENSE_META_STORAGE_KEY) || '{}');
@@ -4290,88 +4433,210 @@
             } catch (e) {}
         }
 
+        async function getValidStoredTrial(subjectId) {
+            const candidates = [];
+            if (schoolConfig.trial && schoolConfig.trial.startedAt && schoolConfig.trial.signature) {
+                candidates.push(schoolConfig.trial);
+            }
+            try {
+                const localRaw = JSON.parse(localStorage.getItem(LOCAL_TRIAL_STORAGE_KEY) || 'null');
+                if (localRaw && localRaw.startedAt && localRaw.signature) {
+                    candidates.push(localRaw);
+                }
+            } catch (e) {}
+
+            for (const item of candidates) {
+                const expected = await computeTrialSignature(subjectId, item.startedAt);
+                if (item.signature === expected) {
+                    return Number(item.startedAt);
+                }
+            }
+            return null;
+        }
+
+        async function evaluateTrialStatus(activeFb, countOfflineSession = false) {
+            const hasSchoolFb = isValidFirebaseConfig(activeFb);
+            const subjectId = hasSchoolFb ? activeFb.projectId : 'LOCAL_DEVICE';
+            const now = Date.now();
+            const meta = getLicenseMeta();
+
+            // Cegah manipulasi memundurkan jam perangkat
+            if (meta.lastVerifiedAt && now < meta.lastVerifiedAt - 3600000) {
+                isProActive = false;
+                isTrialMode = false;
+                trialDaysRemaining = 0;
+                proStatusInfo = { active: false, reason: 'Jam perangkat tidak sesuai, periksa pengaturan waktu', validUntil: null };
+                renderAdminLicenseUI();
+                return false;
+            }
+
+            let startedAt = await getValidStoredTrial(subjectId);
+
+            // Jika sekolah sudah menautkan Firebase & sedang online, sinkronkan ke Firebase Pusat
+            if (hasSchoolFb && navigator.onLine) {
+                try {
+                    const cDb = getCentralDatabase();
+                    const trialRef = ref(cDb, `trials/${activeFb.projectId}`);
+                    const snap = await get(trialRef);
+
+                    if (snap.exists() && snap.val().startedAt) {
+                        startedAt = Number(snap.val().startedAt);
+                    } else {
+                        const localFallback = await getValidStoredTrial('LOCAL_DEVICE');
+                        startedAt = startedAt || localFallback || now;
+                        await set(trialRef, {
+                            startedAt,
+                            createdAt: now
+                        });
+                    }
+                    saveLicenseMeta({ lastVerifiedAt: now, offlineLaunches: 0 });
+                } catch (err) {
+                    console.warn('Gagal menyinkronkan status trial ke pusat:', err);
+                }
+            } else {
+                if (!startedAt) {
+                    startedAt = now;
+                }
+                if (countOfflineSession) {
+                    saveLicenseMeta({
+                        lastVerifiedAt: Math.max(meta.lastVerifiedAt || 0, now),
+                        offlineLaunches: (meta.offlineLaunches || 0) + 1
+                    });
+                }
+            }
+
+            // Simpan tanda tangan trial ke localStorage & config sekolah
+            const sig = await computeTrialSignature(subjectId, startedAt);
+            const trialObj = { startedAt, signature: sig };
+            try {
+                localStorage.setItem(LOCAL_TRIAL_STORAGE_KEY, JSON.stringify(trialObj));
+            } catch (e) {}
+
+            if (hasSchoolFb && (!schoolConfig.trial || Number(schoolConfig.trial.startedAt) !== startedAt)) {
+                schoolConfig.trial = trialObj;
+                if (rtdb && isCloudOnline) {
+                    await persistConfigToFirebase('');
+                }
+            }
+
+            // Hitung sisa masa uji coba 15 hari
+            const trialDurationMs = TRIAL_DURATION_DAYS * 24 * 60 * 60 * 1000;
+            const endAt = startedAt + trialDurationMs;
+            const remainingMs = endAt - now;
+
+            if (remainingMs > 0) {
+                isProActive = true;
+                isTrialMode = true;
+                trialDaysRemaining = Math.max(1, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
+                const endDt = new Date(endAt);
+                const endDateStr = `${endDt.getFullYear()}-${String(endDt.getMonth() + 1).padStart(2, '0')}-${String(endDt.getDate()).padStart(2, '0')}`;
+                proStatusInfo = {
+                    active: true,
+                    reason: `Uji Coba Gratis • Sisa ${trialDaysRemaining} hari (s/d ${formatDateIndo(endDateStr)})`,
+                    validUntil: endDateStr
+                };
+                renderAdminLicenseUI();
+                return true;
+            }
+
+            // Masa uji coba 15 hari habis -> kunci fitur Pro
+            isProActive = false;
+            isTrialMode = false;
+            trialDaysRemaining = 0;
+            proStatusInfo = {
+                active: false,
+                reason: 'Masa uji coba 15 hari berakhir. Masukkan kode lisensi untuk membuka kembali fitur Pro.',
+                validUntil: null
+            };
+            renderAdminLicenseUI();
+            return false;
+        }
+
         async function evaluateProStatus(countOfflineSession = false) {
             const lic = schoolConfig.license;
             const activeFb = getActiveFirebaseConfig();
 
-            if (!lic || !lic.code || !lic.validUntil || !lic.signature || !isValidFirebaseConfig(activeFb)) {
-                isProActive = false;
-                proStatusInfo = { active: false, reason: 'Belum ada lisensi aktif', validUntil: null };
-                renderAdminLicenseUI();
-                return false;
-            }
+            // 1. Cek apakah sekolah sudah memiliki Lisensi Berbayar yang valid
+            if (lic && lic.code && lic.validUntil && lic.signature && isValidFirebaseConfig(activeFb)) {
+                const expectedSig = await computeLicenseSignature(activeFb.projectId, lic.code, lic.validUntil);
+                if (lic.signature === expectedSig) {
+                    const now = Date.now();
+                    const meta = getLicenseMeta();
 
-            const expectedSig = await computeLicenseSignature(activeFb.projectId, lic.code, lic.validUntil);
-            if (lic.signature !== expectedSig) {
-                isProActive = false;
-                proStatusInfo = { active: false, reason: 'Tanda tangan lisensi tidak valid', validUntil: lic.validUntil };
-                renderAdminLicenseUI();
-                return false;
-            }
+                    if (navigator.onLine) {
+                        try {
+                            const cDb = getCentralDatabase();
+                            const snap = await get(ref(cDb, `licenses/${lic.code}`));
+                            if (snap.exists()) {
+                                const remote = snap.val();
+                                const remoteStatus = String(remote.status || '').trim().toLowerCase();
+                                if (remoteStatus !== 'active') {
+                                    isProActive = false;
+                                    isTrialMode = false;
+                                    proStatusInfo = { active: false, reason: 'Lisensi dinonaktifkan oleh penyedia', validUntil: remote.validUntil };
+                                    renderAdminLicenseUI();
+                                    return false;
+                                }
+                                if (remote.validUntil && remote.validUntil !== lic.validUntil) {
+                                    const newSig = await computeLicenseSignature(activeFb.projectId, lic.code, remote.validUntil);
+                                    schoolConfig.license.validUntil = remote.validUntil;
+                                    schoolConfig.license.signature = newSig;
+                                    await persistConfigToFirebase('');
+                                }
+                            }
+                            saveLicenseMeta({ lastVerifiedAt: now, offlineLaunches: 0 });
+                        } catch (err) {}
+                    } else {
+                        const lastVerified = meta.lastVerifiedAt || now;
+                        const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+                        let launches = meta.offlineLaunches || 0;
+                        if (countOfflineSession) {
+                            launches += 1;
+                            saveLicenseMeta({ lastVerifiedAt: lastVerified, offlineLaunches: launches });
+                        }
 
-            const now = Date.now();
-            const meta = getLicenseMeta();
-
-            if (navigator.onLine) {
-                try {
-                    const cDb = getCentralDatabase();
-                    const snap = await get(ref(cDb, `licenses/${lic.code}`));
-                    if (snap.exists()) {
-                        const remote = snap.val();
-                        if (remote.status !== 'active') {
+                        if (now < lastVerified - 3600000) {
                             isProActive = false;
-                            proStatusInfo = { active: false, reason: 'Lisensi dinonaktifkan oleh penyedia', validUntil: remote.validUntil };
+                            isTrialMode = false;
+                            proStatusInfo = { active: false, reason: 'Jam perangkat tidak sesuai, hubungkan ke internet', validUntil: lic.validUntil };
                             renderAdminLicenseUI();
                             return false;
                         }
-                        if (remote.validUntil && remote.validUntil !== lic.validUntil) {
-                            const newSig = await computeLicenseSignature(activeFb.projectId, lic.code, remote.validUntil);
-                            schoolConfig.license.validUntil = remote.validUntil;
-                            schoolConfig.license.signature = newSig;
-                            await persistConfigToFirebase('');
+                        if ((now - lastVerified) > sevenDaysMs || launches > 15) {
+                            isProActive = false;
+                            isTrialMode = false;
+                            proStatusInfo = { active: false, reason: 'Batas offline tercapai, sambungkan internet untuk verifikasi', validUntil: lic.validUntil };
+                            renderAdminLicenseUI();
+                            return false;
                         }
                     }
-                    saveLicenseMeta({ lastVerifiedAt: now, offlineLaunches: 0 });
-                } catch (err) {}
-            } else {
-                const lastVerified = meta.lastVerifiedAt || now;
-                const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
-                let launches = meta.offlineLaunches || 0;
-                if (countOfflineSession) {
-                    launches += 1;
-                    saveLicenseMeta({ lastVerifiedAt: lastVerified, offlineLaunches: launches });
-                }
 
-                if (now < lastVerified - 3600000) {
-                    isProActive = false;
-                    proStatusInfo = { active: false, reason: 'Jam perangkat tidak sesuai, hubungkan ke internet', validUntil: lic.validUntil };
+                    const today = getTodayStr();
+                    if (today > schoolConfig.license.validUntil) {
+                        isProActive = false;
+                        isTrialMode = false;
+                        proStatusInfo = { active: false, reason: `Masa aktif berakhir pada ${formatDateIndo(schoolConfig.license.validUntil)}`, validUntil: schoolConfig.license.validUntil };
+                        renderAdminLicenseUI();
+                        return false;
+                    }
+
+                    isProActive = true;
+                    isTrialMode = false;
+                    proStatusInfo = {
+                        active: true,
+                        reason: `Aktif s/d ${formatDateIndo(schoolConfig.license.validUntil)}`,
+                        validUntil: schoolConfig.license.validUntil
+                    };
                     renderAdminLicenseUI();
-                    return false;
-                }
-                if ((now - lastVerified) > sevenDaysMs || launches > 15) {
-                    isProActive = false;
-                    proStatusInfo = { active: false, reason: 'Batas offline tercapai, sambungkan internet untuk verifikasi', validUntil: lic.validUntil };
-                    renderAdminLicenseUI();
-                    return false;
+                    if (activeAccount) activateViewForRole(activeViewMode);
+                    return true;
                 }
             }
 
-            const today = getTodayStr();
-            if (today > schoolConfig.license.validUntil) {
-                isProActive = false;
-                proStatusInfo = { active: false, reason: `Masa aktif berakhir pada ${formatDateIndo(schoolConfig.license.validUntil)}`, validUntil: schoolConfig.license.validUntil };
-                renderAdminLicenseUI();
-                return false;
-            }
-
-            isProActive = true;
-            proStatusInfo = {
-                active: true,
-                reason: `Aktif s/d ${formatDateIndo(schoolConfig.license.validUntil)}`,
-                validUntil: schoolConfig.license.validUntil
-            };
-            renderAdminLicenseUI();
-            return true;
+            // 2. Jika belum ada lisensi berbayar, jalankan Uji Coba Gratis 15 Hari
+            const trialOk = await evaluateTrialStatus(activeFb, countOfflineSession);
+            if (activeAccount) activateViewForRole(activeViewMode);
+            return trialOk;
         }
 
         function renderAdminLicenseUI() {
@@ -4380,19 +4645,63 @@
             const input = document.getElementById('adm-lic-code-input');
             if (!badge || !detail) return;
 
-            if (isProActive) {
+            if (isProActive && !isTrialMode) {
                 badge.textContent = 'PRO AKTIF';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0';
                 detail.textContent = `${schoolConfig.license?.code || ''} • ${proStatusInfo.reason}`;
                 if (input && !input.value && schoolConfig.license?.code) {
                     input.value = schoolConfig.license.code;
                 }
+            } else if (isProActive && isTrialMode) {
+                badge.textContent = `TRIAL (${trialDaysRemaining} HARI)`;
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold shrink-0';
+                detail.textContent = proStatusInfo.reason;
             } else {
-                badge.textContent = 'GRATIS';
-                badge.className = 'px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold shrink-0';
-                detail.textContent = proStatusInfo.reason || 'Versi Gratis (Fitur Dasar)';
+                badge.textContent = 'TRIAL HABIS';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold shrink-0';
+                detail.textContent = proStatusInfo.reason || 'Masa uji coba berakhir';
             }
         }
+
+        window.requireProFeature = function(featureName = 'Fitur Pro') {
+            if (isProActive) return true;
+            const titleEl = document.getElementById('pro-modal-feature-title');
+            const descEl = document.getElementById('pro-modal-feature-desc');
+            if (titleEl) titleEl.textContent = featureName;
+            if (descEl) descEl.textContent = featureName;
+
+            const modal = document.getElementById('pro-upgrade-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            return false;
+        };
+
+        window.closeProUpgradeModal = function() {
+            const modal = document.getElementById('pro-upgrade-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        window.goToAdminLicenseActivation = function() {
+            closeProUpgradeModal();
+            if (activeAccount && activeAccount.role === 'admin') {
+                switchAdminTab('backup');
+                setTimeout(() => document.getElementById('adm-lic-code-input')?.focus(), 150);
+                return;
+            }
+            // Jika sedang login sebagai Guru/Kepsek/Waka, arahkan ke halaman login tab Admin
+            if (activeAccount) {
+                activeAccount = null;
+                document.getElementById('main-app-view').classList.add('hidden');
+                document.getElementById('login-view').classList.remove('hidden');
+            }
+            switchLoginMethod('admin');
+            showToast('Masuk sebagai Admin / Operator untuk mengaktifkan kode lisensi.', 'info');
+        };
 
         window.activateSchoolLicense = async function() {
             const activeFb = getActiveFirebaseConfig();
@@ -4419,6 +4728,7 @@
                 }
 
                 const remote = snap.val();
+                const remoteStatus = String(remote.status || '').trim().toLowerCase();
                 if (remote.status !== 'active') {
                     return showToast('Kode lisensi ini berstatus tidak aktif / diblokir.', 'error');
                 }
