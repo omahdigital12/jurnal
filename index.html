@@ -1218,6 +1218,36 @@
                 <!-- ADMIN TAB 4: BACKUP DATA & RESET TAHUN PELAJARAN -->
                 <div id="adm-sub-backup" class="hidden p-4 space-y-3">
 
+                    <!-- KARTU STATUS & AKTIVASI LISENSI PRO -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-bold text-xs sm:text-sm text-slate-900 truncate">Status Lisensi Aplikasi</h3>
+                                    <p class="text-[10px] text-slate-500 truncate" id="adm-lic-detail">Versi Gratis (Fitur Dasar)</p>
+                                </div>
+                            </div>
+                            <span id="adm-lic-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold shrink-0">
+                                GRATIS
+                            </span>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input type="text" id="adm-lic-code-input" placeholder="Masukkan Kode Lisensi (Contoh: PRO-SMPN1-2026)"
+                                class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:bg-white">
+                            <button type="button" onclick="activateSchoolLicense()" id="adm-lic-btn"
+                                class="px-3.5 py-2 bg-indigo-700 hover:bg-indigo-800 active:scale-95 text-white font-bold rounded-xl text-xs shrink-0 transition">
+                                Aktivasi
+                            </button>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">
+                            Satu kode lisensi otomatis membuka fitur Pro (Rekap PDF/Excel, Dasbor Kepsek & Kurikulum, Kustomisasi KOP) untuk seluruh guru di sekolah ini.
+                        </p>
+                    </div>
+
                     <!-- KARTU BARU: KONEKSI DATABASE FIREBASE CLOUD -->
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
                         <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -1413,6 +1443,26 @@
         const FB_CONFIG_STORAGE_KEY = 'jurnal_mengajar_fb_config_v1';
         let currentFirebaseApp = null;
         let isManualFbConnect = false;
+
+        // =============================================================
+        // KONFIGURASI FIREBASE PUSAT (DATABASE LISENSI MILIK DEVELOPER)
+        // =============================================================
+        const CENTRAL_LICENSE_CONFIG = {
+            apiKey: "AIzaSyC3Wv22JVeokJdkZCe2gbeNtXhs_xqH3sg",
+            authDomain: "lisensi-jurnal-mengajar.firebaseapp.com",
+            databaseURL: "https://lisensi-jurnal-mengajar-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "lisensi-jurnal-mengajar",
+            storageBucket: "lisensi-jurnal-mengajar.firebasestorage.app",
+            messagingSenderId: "164198920226",
+            appId: "1:164198920226:web:0c81b5cfa85a3b9f401a7b"
+        };
+        const LICENSE_SECRET_SALT = "JM_PRO_SALT_2026_#9921";
+        const LICENSE_META_STORAGE_KEY = "jurnal_mengajar_lic_meta_v1";
+
+        let centralLicenseApp = null;
+        let centralRtdb = null;
+        let isProActive = false;
+        let proStatusInfo = { active: false, reason: 'Versi Gratis', validUntil: null };
 
         const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "GANTI_DENGAN_API_KEY_ANDA",
