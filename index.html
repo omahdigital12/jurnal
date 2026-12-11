@@ -1638,7 +1638,8 @@
             schoolInfo: { ...DEFAULT_SCHOOL_INFO },
             teachers: JSON.parse(JSON.stringify(DEFAULT_TEACHERS)),
             students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS)),
-            scheduleSettings: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_SETTINGS))
+            scheduleSettings: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_SETTINGS)),
+            license: null
         };
 
         let allJournals = [];
@@ -1715,7 +1716,8 @@
                                 jpPerDay: { ...DEFAULT_SCHEDULE_SETTINGS.jpPerDay, ...((parsed.scheduleSettings && parsed.scheduleSettings.jpPerDay) || {}) },
                                 holidays: Array.isArray(parsed.scheduleSettings?.holidays) ? parsed.scheduleSettings.holidays : [],
                                 nonKbm: Array.isArray(parsed.scheduleSettings?.nonKbm) ? parsed.scheduleSettings.nonKbm : []
-                            }
+                            },
+                            license: parsed.license || null
                         };
                     }
                 }
@@ -1879,8 +1881,8 @@
                     saveCaches();
                 }
 
-                // Listener real-time config_smpn12
-                onValue(configRef, (snapshot) => {
+                // Listener real-time config_school
+                onValue(configRef, async (snapshot) => {
                     if (snapshot.exists()) {
                         const data = snapshot.val();
                         schoolConfig = {
@@ -1891,9 +1893,11 @@
                                 jpPerDay: { ...DEFAULT_SCHEDULE_SETTINGS.jpPerDay, ...((data.scheduleSettings && data.scheduleSettings.jpPerDay) || {}) },
                                 holidays: Array.isArray(data.scheduleSettings?.holidays) ? data.scheduleSettings.holidays : [],
                                 nonKbm: Array.isArray(data.scheduleSettings?.nonKbm) ? data.scheduleSettings.nonKbm : []
-                            }
+                            },
+                            license: data.license || null
                         };
                         saveCaches();
+                        await evaluateProStatus();
                         applySchoolBrandingUI();
                         renderAccountDropdown(document.getElementById('search-account-input')?.value || '');
 
@@ -3230,6 +3234,7 @@
             document.getElementById('adm-total-journals-count').textContent = allJournals.length;
             renderAdminScheduleTab();
             renderAdminFirebaseStatus();
+            renderAdminLicenseUI();
         }
 
         function renderAdminScheduleTab() {
@@ -4245,9 +4250,217 @@
             });
         };
 
+        // =============================================================
+        // 13. MESIN LISENSI PRO, ANTI-MANIPULASI & MASA TENGGANG OFFLINE
+        // =============================================================
+        function getCentralDatabase() {
+            if (!centralRtdb) {
+                centralLicenseApp = initializeApp(CENTRAL_LICENSE_CONFIG, 'centralLicenseInstance');
+                centralRtdb = getDatabase(centralLicenseApp);
+            }
+            return centralRtdb;
+        }
+
+        async function computeLicenseSignature(projectId, code, validUntil) {
+            const raw = `${String(projectId).trim()}|${String(code).trim().toUpperCase()}|${String(validUntil).trim()}|${LICENSE_SECRET_SALT}`;
+            if (window.crypto && window.crypto.subtle) {
+                const msgBuffer = new TextEncoder().encode(raw);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let hash = 2166136261;
+            for (let i = 0; i < raw.length; i++) {
+                hash ^= raw.charCodeAt(i);
+                hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
+            }
+            return (hash >>> 0).toString(16);
+        }
+
+        function getLicenseMeta() {
+            try {
+                return JSON.parse(localStorage.getItem(LICENSE_META_STORAGE_KEY) || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveLicenseMeta(meta) {
+            try {
+                localStorage.setItem(LICENSE_META_STORAGE_KEY, JSON.stringify(meta));
+            } catch (e) {}
+        }
+
+        async function evaluateProStatus(countOfflineSession = false) {
+            const lic = schoolConfig.license;
+            const activeFb = getActiveFirebaseConfig();
+
+            if (!lic || !lic.code || !lic.validUntil || !lic.signature || !isValidFirebaseConfig(activeFb)) {
+                isProActive = false;
+                proStatusInfo = { active: false, reason: 'Belum ada lisensi aktif', validUntil: null };
+                renderAdminLicenseUI();
+                return false;
+            }
+
+            const expectedSig = await computeLicenseSignature(activeFb.projectId, lic.code, lic.validUntil);
+            if (lic.signature !== expectedSig) {
+                isProActive = false;
+                proStatusInfo = { active: false, reason: 'Tanda tangan lisensi tidak valid', validUntil: lic.validUntil };
+                renderAdminLicenseUI();
+                return false;
+            }
+
+            const now = Date.now();
+            const meta = getLicenseMeta();
+
+            if (navigator.onLine) {
+                try {
+                    const cDb = getCentralDatabase();
+                    const snap = await get(ref(cDb, `licenses/${lic.code}`));
+                    if (snap.exists()) {
+                        const remote = snap.val();
+                        if (remote.status !== 'active') {
+                            isProActive = false;
+                            proStatusInfo = { active: false, reason: 'Lisensi dinonaktifkan oleh penyedia', validUntil: remote.validUntil };
+                            renderAdminLicenseUI();
+                            return false;
+                        }
+                        if (remote.validUntil && remote.validUntil !== lic.validUntil) {
+                            const newSig = await computeLicenseSignature(activeFb.projectId, lic.code, remote.validUntil);
+                            schoolConfig.license.validUntil = remote.validUntil;
+                            schoolConfig.license.signature = newSig;
+                            await persistConfigToFirebase('');
+                        }
+                    }
+                    saveLicenseMeta({ lastVerifiedAt: now, offlineLaunches: 0 });
+                } catch (err) {}
+            } else {
+                const lastVerified = meta.lastVerifiedAt || now;
+                const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+                let launches = meta.offlineLaunches || 0;
+                if (countOfflineSession) {
+                    launches += 1;
+                    saveLicenseMeta({ lastVerifiedAt: lastVerified, offlineLaunches: launches });
+                }
+
+                if (now < lastVerified - 3600000) {
+                    isProActive = false;
+                    proStatusInfo = { active: false, reason: 'Jam perangkat tidak sesuai, hubungkan ke internet', validUntil: lic.validUntil };
+                    renderAdminLicenseUI();
+                    return false;
+                }
+                if ((now - lastVerified) > sevenDaysMs || launches > 15) {
+                    isProActive = false;
+                    proStatusInfo = { active: false, reason: 'Batas offline tercapai, sambungkan internet untuk verifikasi', validUntil: lic.validUntil };
+                    renderAdminLicenseUI();
+                    return false;
+                }
+            }
+
+            const today = getTodayStr();
+            if (today > schoolConfig.license.validUntil) {
+                isProActive = false;
+                proStatusInfo = { active: false, reason: `Masa aktif berakhir pada ${formatDateIndo(schoolConfig.license.validUntil)}`, validUntil: schoolConfig.license.validUntil };
+                renderAdminLicenseUI();
+                return false;
+            }
+
+            isProActive = true;
+            proStatusInfo = {
+                active: true,
+                reason: `Aktif s/d ${formatDateIndo(schoolConfig.license.validUntil)}`,
+                validUntil: schoolConfig.license.validUntil
+            };
+            renderAdminLicenseUI();
+            return true;
+        }
+
+        function renderAdminLicenseUI() {
+            const badge = document.getElementById('adm-lic-badge');
+            const detail = document.getElementById('adm-lic-detail');
+            const input = document.getElementById('adm-lic-code-input');
+            if (!badge || !detail) return;
+
+            if (isProActive) {
+                badge.textContent = 'PRO AKTIF';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0';
+                detail.textContent = `${schoolConfig.license?.code || ''} • ${proStatusInfo.reason}`;
+                if (input && !input.value && schoolConfig.license?.code) {
+                    input.value = schoolConfig.license.code;
+                }
+            } else {
+                badge.textContent = 'GRATIS';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold shrink-0';
+                detail.textContent = proStatusInfo.reason || 'Versi Gratis (Fitur Dasar)';
+            }
+        }
+
+        window.activateSchoolLicense = async function() {
+            const activeFb = getActiveFirebaseConfig();
+            if (!isValidFirebaseConfig(activeFb)) {
+                return showToast('Hubungkan database Firebase sekolah terlebih dahulu sebelum aktivasi lisensi!', 'error');
+            }
+
+            const rawCode = document.getElementById('adm-lic-code-input').value.trim().toUpperCase();
+            if (!rawCode) {
+                return showToast('Masukkan kode lisensi terlebih dahulu.', 'error');
+            }
+
+            const btn = document.getElementById('adm-lic-btn');
+            btn.disabled = true;
+            btn.textContent = 'Mengecek...';
+
+            try {
+                const cDb = getCentralDatabase();
+                const licRef = ref(cDb, `licenses/${rawCode}`);
+                const snap = await get(licRef);
+
+                if (!snap.exists()) {
+                    return showToast('Kode lisensi tidak ditemukan. Periksa kembali penulisan kode.', 'error');
+                }
+
+                const remote = snap.val();
+                if (remote.status !== 'active') {
+                    return showToast('Kode lisensi ini berstatus tidak aktif / diblokir.', 'error');
+                }
+
+                if (!remote.validUntil || getTodayStr() > remote.validUntil) {
+                    return showToast(`Kode lisensi sudah kedaluwarsa pada ${remote.validUntil || '-'}.`, 'error');
+                }
+
+                if (remote.boundProjectId && remote.boundProjectId !== activeFb.projectId) {
+                    return showToast('Kode lisensi ini sudah terdaftar pada sekolah lain!', 'error');
+                }
+
+                if (!remote.boundProjectId) {
+                    await set(ref(cDb, `licenses/${rawCode}/boundProjectId`), activeFb.projectId);
+                }
+
+                const signature = await computeLicenseSignature(activeFb.projectId, rawCode, remote.validUntil);
+                schoolConfig.license = {
+                    code: rawCode,
+                    validUntil: remote.validUntil,
+                    planName: remote.planName || 'Pro Sekolah',
+                    signature,
+                    activatedAt: Date.now()
+                };
+
+                saveLicenseMeta({ lastVerifiedAt: Date.now(), offlineLaunches: 0 });
+                await persistConfigToFirebase('');
+                await evaluateProStatus(false);
+                showToast(`Lisensi Pro aktif hingga ${formatDateIndo(remote.validUntil)}!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal memverifikasi lisensi. Pastikan koneksi internet lancar.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Aktivasi';
+            }
+        };
+
         // Inisialisasi Awal
         window.addEventListener('DOMContentLoaded', () => {
             initFirebaseRTDB();
+            evaluateProStatus(true);
         });
 
         function initPWA() {
