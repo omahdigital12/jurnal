@@ -1412,6 +1412,7 @@
         // =============================================================
         const FB_CONFIG_STORAGE_KEY = 'jurnal_mengajar_fb_config_v1';
         let currentFirebaseApp = null;
+        let isManualFbConnect = false;
 
         const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "GANTI_DENGAN_API_KEY_ANDA",
@@ -1872,6 +1873,7 @@
 
             } catch (err) {
                 console.error('Firebase init error:', err);
+                isManualFbConnect = false;
                 updateConnectionBadge(false);
             }
         }
@@ -4125,6 +4127,7 @@
             }
 
             localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(parsed));
+            isManualFbConnect = true;
             showToast('Menghubungkan ke Firebase Cloud...', 'info');
 
             await initFirebaseRTDB();
