@@ -1,10 +1,18 @@
-const CACHE_NAME = 'jurnal-mengajar-v1';
+const CACHE_NAME = 'jurnal-mengajar-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
+];
+
+// Domain CDN statis eksternal agar tampilan & modul SDK tetap berjalan saat offline
+const EXTERNAL_STATIC_HOSTS = [
+  'cdn.tailwindcss.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+  'www.gstatic.com'
 ];
 
 self.addEventListener('install', (event) => {
@@ -32,9 +40,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Abaikan request ke Firebase / API eksternal agar selalu real-time
   const url = new URL(event.request.url);
-  if (url.origin !== location.origin) {
+  const isSameOrigin = url.origin === location.origin;
+  const isAllowedExternal = EXTERNAL_STATIC_HOSTS.includes(url.hostname);
+
+  // Abaikan request ke Firebase Realtime Database / API dinamis agar selalu real-time
+  if (!isSameOrigin && !isAllowedExternal) {
     return;
   }
 
@@ -42,7 +53,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
+        if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, responseClone);
@@ -50,6 +61,12 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       })
-      .catch(() => caches.match(event.request))
+      .catch(async () => {
+        const cached = await caches.match(event.request, { ignoreSearch: isSameOrigin });
+        if (cached) return cached;
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+      })
   );
 });
