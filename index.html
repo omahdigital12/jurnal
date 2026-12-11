@@ -881,7 +881,7 @@
 
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Alamat</label>
-                                    <input type="text" id="adm-kop-alamat" placeholder="Contoh: Jl. Nusantara 17"
+                                    <input type="text" id="adm-kop-alamat" placeholder="Contoh: Jl. Nusantara Raya No. 17"
                                         class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                 </div>
 
@@ -894,12 +894,12 @@
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Telp</label>
-                                        <input type="text" id="adm-kop-telp" placeholder="Contoh: (0285) 427777"
+                                        <input type="text" id="adm-kop-telp" placeholder="Contoh: (0000) 000000"
                                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                     </div>
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Kode Pos</label>
-                                        <input type="text" id="adm-kop-kodepos" placeholder="Contoh: 51111"
+                                        <input type="text" id="adm-kop-kodepos" placeholder="Contoh: 00000"
                                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                     </div>
                                 </div>
@@ -1217,6 +1217,52 @@
 
                 <!-- ADMIN TAB 4: BACKUP DATA & RESET TAHUN PELAJARAN -->
                 <div id="adm-sub-backup" class="hidden p-4 space-y-3">
+
+                    <!-- KARTU BARU: KONEKSI DATABASE FIREBASE CLOUD -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-bold text-xs sm:text-sm text-slate-900 truncate">Koneksi Database Firebase Cloud</h3>
+                                    <p class="text-[10px] text-slate-500 truncate" id="adm-fb-project-label">Status: Belum ditautkan</p>
+                                </div>
+                            </div>
+                            <span id="adm-fb-status-badge" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold shrink-0">
+                                Lokal
+                            </span>
+                        </div>
+
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Salin kode <code class="bg-slate-100 px-1 py-0.5 rounded text-[11px] font-mono">firebaseConfig</code> dari <strong>Firebase Console &rarr; Project Settings</strong>, lalu tempel di bawah ini:
+                        </p>
+
+                        <div>
+                            <label for="adm-fb-raw-input" class="block text-[11px] font-bold text-slate-700 mb-1">Tempel Kode Konfigurasi Firebase (JS / JSON)</label>
+                            <textarea id="adm-fb-raw-input" rows="5" placeholder='const firebaseConfig = {&#10;  apiKey: "AIzaSy...",&#10;  authDomain: "sekolah.firebaseapp.com",&#10;  databaseURL: "https://sekolah-default-rtdb.asia-southeast1.firebasedatabase.app",&#10;  projectId: "sekolah",&#10;  storageBucket: "sekolah.firebasestorage.app",&#10;  messagingSenderId: "123456789",&#10;  appId: "1:123456789:web:abcdef"&#10;};'
+                                class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="saveAndConnectFirebase()" class="py-2.5 px-3 bg-blue-800 hover:bg-blue-900 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+                                <span>Simpan & Hubungkan</span>
+                            </button>
+                            <button type="button" onclick="copyFirebaseShareLink()" class="py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                                <span>Salin Link Guru</span>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-[10px] text-slate-400">Tersimpan otomatis di browser perangkat ini</span>
+                            <button type="button" onclick="disconnectCustomFirebase()" class="text-[10px] font-bold text-rose-600 hover:underline">
+                                Putuskan Koneksi
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- (Kartu "Arsip & Backup Data Sekolah" yang sudah ada tetap di bawah sini) -->
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
                         <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
                             <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center shrink-0">
@@ -1358,24 +1404,102 @@
          LOGIKA JAVASCRIPT & SINKRONISASI REAL-TIME FIREBASE REALTIME DATABASE
          ================================================================= -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getDatabase, ref, set, remove, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
         // =============================================================
-        // 0. KONFIGURASI SPESIFIK FIREBASE REALTIME DATABASE SEKOLAH
+        // KONFIGURASI FIREBASE DINAMIS (DARI ADMIN / LINK / FALLBACK)
         // =============================================================
-        const firebaseConfig = {
-            apiKey: "AIzaSyAQ7pRGZZI7nIqT5YQmvR99APdtK8qr6Zs",
-            authDomain: "jurnal-smpn12-pekalongan.firebaseapp.com",
-            databaseURL: "https://jurnal-smpn12-pekalongan-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "jurnal-smpn12-pekalongan",
-            storageBucket: "jurnal-smpn12-pekalongan.firebasestorage.app",
-            messagingSenderId: "737793118684",
-            appId: "1:737793118684:web:c2cf96c9e7716c11903f19"
+        const FB_CONFIG_STORAGE_KEY = 'jurnal_mengajar_fb_config_v1';
+        let currentFirebaseApp = null;
+
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "GANTI_DENGAN_API_KEY_ANDA",
+            authDomain: "proyek-anda.firebaseapp.com",
+            databaseURL: "https://proyek-anda-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "proyek-anda",
+            storageBucket: "proyek-anda.firebasestorage.app",
+            messagingSenderId: "000000000000",
+            appId: "1:000000000000:web:xxxxxxxxxxxxxxxxxxxxxx"
         };
 
-        const JOURNALS_PATH = "journals_smpn12";
-        const CONFIG_PATH = "config_smpn12";
+        function isValidFirebaseConfig(cfg) {
+            return Boolean(
+                cfg &&
+                cfg.apiKey &&
+                !cfg.apiKey.includes('GANTI_DENGAN') &&
+                cfg.databaseURL &&
+                !cfg.databaseURL.includes('proyek-anda')
+            );
+        }
+
+        function decodeCompactFirebaseParam(param) {
+            try {
+                let b64 = param.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                const raw = atob(b64);
+
+                // Format ringkas baru (dipisah tanda |)
+                if (raw.includes('|')) {
+                    const [apiKey, projectId, dbShort, appId] = raw.split('|');
+                    if (!apiKey || !projectId || !dbShort) return null;
+
+                    let dbHost = dbShort;
+                    if (dbShort === '~us') {
+                        dbHost = `${projectId}-default-rtdb.firebaseio.com`;
+                    } else if (dbShort.startsWith('~')) {
+                        dbHost = `${projectId}-default-rtdb.${dbShort.slice(1)}.firebasedatabase.app`;
+                    }
+
+                    return {
+                        apiKey,
+                        authDomain: `${projectId}.firebaseapp.com`,
+                        databaseURL: `https://${dbHost}`,
+                        projectId,
+                        storageBucket: `${projectId}.firebasestorage.app`,
+                        appId: appId || ''
+                    };
+                }
+
+                // Tetap mendukung link format lama
+                return JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function getActiveFirebaseConfig() {
+            // 1. Cek apakah perangkat dibuka melalui Link Tautan Cepat (?fb=...) dari Admin
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const fbParam = urlParams.get('fb');
+                if (fbParam) {
+                    const decoded = decodeCompactFirebaseParam(fbParam);
+                    if (isValidFirebaseConfig(decoded)) {
+                        localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(decoded));
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                        return decoded;
+                    }
+                }
+            } catch (e) {
+                console.warn('Parameter tautan Firebase tidak valid:', e);
+            }
+
+            // 2. Cek konfigurasi yang pernah disimpan Admin di browser ini
+            try {
+                const saved = localStorage.getItem(FB_CONFIG_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (isValidFirebaseConfig(parsed)) return parsed;
+                }
+            } catch (e) {}
+
+            // 3. Fallback ke konfigurasi bawaan di file HTML
+            return DEFAULT_FIREBASE_CONFIG;
+        }
+
+        const JOURNALS_PATH = "journals_data";
+        const CONFIG_PATH = "config_school";
 
         // =============================================================
         // 1. DATA MASTER DEFAULT (UNTUK SEEDING AWAL JIKA NODE KOSONG)
@@ -1658,15 +1782,33 @@
             applySchoolBrandingUI();
             renderAccountDropdown();
 
+            const activeFbConfig = getActiveFirebaseConfig();
+            if (!isValidFirebaseConfig(activeFbConfig)) {
+                updateConnectionBadge(false);
+                renderAdminFirebaseStatus();
+                return;
+            }
+
             try {
-                const app = initializeApp(firebaseConfig);
-                rtdb = getDatabase(app);
+                if (currentFirebaseApp) {
+                    await deleteApp(currentFirebaseApp);
+                    currentFirebaseApp = null;
+                    rtdb = null;
+                }
+
+                currentFirebaseApp = initializeApp(activeFbConfig);
+                rtdb = getDatabase(currentFirebaseApp);
 
                 // Monitor status koneksi
                 onValue(ref(rtdb, '.info/connected'), (snap) => {
                     const connected = snap.val() === true;
                     updateConnectionBadge(connected);
+                    renderAdminFirebaseStatus();
                     if (connected) {
+                        if (isManualFbConnect) {
+                            isManualFbConnect = false;
+                            showToast('Berhasil terhubung ke Firebase Cloud!', 'success');
+                        }
                         flushPendingSyncQueue();
                     }
                 });
@@ -3035,6 +3177,7 @@
             // Populate Tab 4: Backup Count
             document.getElementById('adm-total-journals-count').textContent = allJournals.length;
             renderAdminScheduleTab();
+            renderAdminFirebaseStatus();
         }
 
         function renderAdminScheduleTab() {
@@ -3913,6 +4056,139 @@
                 signRole: 'Wakil Kepala Sekolah Bidang Kurikulum',
                 signName: wakaName,
                 signNipText: wakaNip
+            });
+        };
+
+        // =============================================================
+        // 12. MANAJEMEN KONEKSI FIREBASE CLOUD DI PANEL ADMIN
+        // =============================================================
+        function parseFirebaseConfigInput(rawText) {
+            const keys = ['apiKey', 'authDomain', 'databaseURL', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
+            const extracted = {};
+
+            // Coba parse langsung jika formatnya JSON murni
+            try {
+                const asJson = JSON.parse(rawText);
+                keys.forEach(k => { if (asJson[k]) extracted[k] = String(asJson[k]).trim(); });
+                if (extracted.apiKey && extracted.databaseURL) return extracted;
+            } catch (e) {}
+
+            // Ekstrak dari potongan kode JavaScript (const firebaseConfig = { ... })
+            keys.forEach(key => {
+                const regex = new RegExp(`["']?${key}["']?\\s*:\\s*["']([^"']+)["']`);
+                const match = rawText.match(regex);
+                if (match && match[1]) {
+                    extracted[key] = match[1].trim();
+                }
+            });
+
+            return extracted;
+        }
+
+        function renderAdminFirebaseStatus() {
+            const badge = document.getElementById('adm-fb-status-badge');
+            const label = document.getElementById('adm-fb-project-label');
+            const textarea = document.getElementById('adm-fb-raw-input');
+            if (!badge || !label) return;
+
+            const cfg = getActiveFirebaseConfig();
+            if (isValidFirebaseConfig(cfg)) {
+                label.textContent = `Project: ${cfg.projectId || '-'} (${isCloudOnline ? 'Online' : 'Menghubungkan...'})`;
+                badge.textContent = isCloudOnline ? 'Terhubung' : 'Siap';
+                badge.className = isCloudOnline
+                    ? 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0'
+                    : 'px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold shrink-0';
+
+                if (textarea && !textarea.value.trim()) {
+                    textarea.value = JSON.stringify(cfg, null, 2);
+                }
+            } else {
+                label.textContent = 'Status: Belum ditautkan ke Firebase';
+                badge.textContent = 'Belum Aktif';
+                badge.className = 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold shrink-0';
+            }
+        }
+
+        window.saveAndConnectFirebase = async function() {
+            const rawInput = document.getElementById('adm-fb-raw-input').value.trim();
+            if (!rawInput) {
+                return showToast('Tempel kode konfigurasi Firebase terlebih dahulu!', 'error');
+            }
+
+            const parsed = parseFirebaseConfigInput(rawInput);
+            if (!parsed.apiKey || !parsed.databaseURL) {
+                return showToast('Format tidak valid. Pastikan memuat apiKey dan databaseURL.', 'error');
+            }
+
+            if (!parsed.databaseURL.startsWith('https://')) {
+                return showToast('databaseURL harus diawali dengan https://', 'error');
+            }
+
+            localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(parsed));
+            showToast('Menghubungkan ke Firebase Cloud...', 'info');
+
+            await initFirebaseRTDB();
+            renderAdminFirebaseStatus();
+
+            // Jika database baru masih kosong, langsung unggah data sekolah saat ini ke Cloud
+            setTimeout(async () => {
+                if (rtdb && isCloudOnline) {
+                    await persistConfigToFirebase('Berhasil terhubung & menyinkronkan data ke Firebase Cloud!');
+                }
+            }, 1200);
+        };
+
+        window.copyFirebaseShareLink = async function() {
+            const cfg = getActiveFirebaseConfig();
+            if (!isValidFirebaseConfig(cfg)) {
+                return showToast('Hubungkan Firebase terlebih dahulu sebelum menyalin link guru.', 'error');
+            }
+
+            const projectId = (cfg.projectId || '').trim();
+            let dbShort = (cfg.databaseURL || '')
+                .replace(/^https?:\/\//i, '')
+                .replace(/\/+$/, '');
+
+            if (projectId && dbShort === `${projectId}-default-rtdb.firebaseio.com`) {
+                dbShort = '~us';
+            } else if (projectId && dbShort.startsWith(`${projectId}-default-rtdb.`) && dbShort.endsWith('.firebasedatabase.app')) {
+                dbShort = '~' + dbShort.slice(`${projectId}-default-rtdb.`.length, -'.firebasedatabase.app'.length);
+            }
+
+            const compactPayload = [
+                cfg.apiKey || '',
+                projectId,
+                dbShort,
+                cfg.appId || ''
+            ].join('|');
+
+            const encoded = btoa(compactPayload)
+                .replace(/\+/g, '-')
+                .replace(/\//g, '_')
+                .replace(/=+$/, '');
+
+            const shareUrl = `${window.location.origin}${window.location.pathname}?fb=${encoded}`;
+
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                showToast('Link ringkas untuk Guru berhasil disalin!', 'success');
+            } catch (e) {
+                window.prompt('Salin link di bawah ini dan bagikan ke Guru:', shareUrl);
+            }
+        };
+
+        window.disconnectCustomFirebase = function() {
+            showConfirm('Putuskan Koneksi Firebase?', 'Konfigurasi Firebase akan dihapus dari browser perangkat ini.', async () => {
+                localStorage.removeItem(FB_CONFIG_STORAGE_KEY);
+                document.getElementById('adm-fb-raw-input').value = '';
+                if (currentFirebaseApp) {
+                    await deleteApp(currentFirebaseApp);
+                    currentFirebaseApp = null;
+                    rtdb = null;
+                }
+                updateConnectionBadge(false);
+                renderAdminFirebaseStatus();
+                showToast('Koneksi Firebase diputuskan dari perangkat ini.', 'info');
             });
         };
 
