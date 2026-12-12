@@ -215,17 +215,23 @@
                 </li>
             </ul>
 
-            <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl p-2.5 text-[11px] text-indigo-950 leading-relaxed">
-                <strong>Cara Aktivasi:</strong> Hubungi penyedia aplikasi untuk mendapatkan <strong>Kode Lisensi Sekolah</strong>, lalu masukkan kode melalui <em>Panel Admin &rarr; Tab 4. Backup</em>.
+            <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl p-2.5 text-[11px] text-indigo-950 leading-relaxed space-y-1">
+                <p><strong>Cara Aktivasi:</strong> Hubungi penyedia aplikasi via WhatsApp di <strong class="font-mono select-all">0857-4111-1767</strong> untuk mendapatkan <strong>Kode Lisensi Sekolah</strong>, lalu masukkan melalui <em>Panel Admin &rarr; Tab 4. Backup</em>.</p>
             </div>
 
-            <div class="flex gap-2 pt-1">
-                <button type="button" onclick="closeProUpgradeModal()" class="flex-1 py-2.5 px-3 rounded-xl font-semibold text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                    Nanti Saja
+            <div class="space-y-2 pt-1">
+                <button type="button" onclick="contactDeveloperWhatsApp('modal')" class="w-full py-2.5 px-3 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white shadow-sm transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.87 11.87 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+                    <span>Pesan Kode via WhatsApp (0857-4111-1767)</span>
                 </button>
-                <button type="button" onclick="goToAdminLicenseActivation()" class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs bg-indigo-700 text-white hover:bg-indigo-800 shadow-sm transition">
-                    Masukkan Kode
-                </button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeProUpgradeModal()" class="flex-1 py-2.5 px-3 rounded-xl font-semibold text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Nanti Saja
+                    </button>
+                    <button type="button" onclick="goToAdminLicenseActivation()" class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs bg-indigo-700 text-white hover:bg-indigo-800 shadow-sm transition">
+                        Masukkan Kode
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1302,6 +1308,13 @@
                         <p class="text-[10px] text-slate-400 leading-relaxed">
                             Satu kode lisensi otomatis membuka fitur Pro (Rekap PDF/Excel, Dasbor Kepsek & Kurikulum, Kustomisasi Kop) untuk seluruh guru di sekolah ini.
                         </p>
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-slate-600">Belum punya kode? WA: <strong class="font-mono text-slate-900 select-all">0857-4111-1767</strong></span>
+                            <button type="button" onclick="contactDeveloperWhatsApp('admin')"
+                                class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold rounded-xl text-[11px] shrink-0 transition">
+                                Chat WhatsApp
+                            </button>
+                        </div>
                     </div>
 
                     <!-- KARTU BARU: KONEKSI DATABASE FIREBASE CLOUD -->
@@ -1693,6 +1706,7 @@
         // =============================================================
         let rtdb = null;
         let isCloudOnline = false;
+        let hasInitialCloudSync = false;
 
         let schoolConfig = {
             schoolInfo: { ...DEFAULT_SCHOOL_INFO },
@@ -1835,6 +1849,8 @@
             applySchoolBrandingUI();
             renderAccountDropdown(document.getElementById('search-account-input')?.value || '');
 
+            if (rtdb && !hasInitialCloudSync) return;
+            if (!rtdb) return;
             try {
                 if (rtdb && isCloudOnline) {
                     await set(ref(rtdb, CONFIG_PATH), schoolConfig);
@@ -1891,6 +1907,7 @@
         // 4. INISIALISASI FIREBASE REALTIME DATABASE + AUTO SEEDING
         // =============================================================
         async function initFirebaseRTDB() {
+            hasInitialCloudSync = false;
             loadCaches();
             applySchoolBrandingUI();
             renderAccountDropdown();
@@ -1899,6 +1916,7 @@
             if (!isValidFirebaseConfig(activeFbConfig)) {
                 updateConnectionBadge(false);
                 renderAdminFirebaseStatus();
+                await evaluateProStatus(true);
                 return;
             }
 
@@ -1926,7 +1944,7 @@
                     }
                 });
 
-                // Cek & Seeding Otomatis node config_smpn12 jika masih kosong di Firebase
+                // Cek & Seeding Otomatis node config_school jika masih kosong di Firebase
                 const configRef = ref(rtdb, CONFIG_PATH);
                 const initialSnap = await get(configRef);
                 if (!initialSnap.exists()) {
@@ -1944,7 +1962,26 @@
                     await set(configRef, seedPayload);
                     schoolConfig = seedPayload;
                     saveCaches();
+                } else {
+                    // Langsung muat data sekolah dari Cloud sebelum pengecekan lisensi/trial berjalan
+                    const data = initialSnap.val();
+                    schoolConfig = {
+                        schoolInfo: { ...DEFAULT_SCHOOL_INFO, ...(data.schoolInfo || {}) },
+                        teachers: Array.isArray(data.teachers) ? data.teachers : Object.values(data.teachers || {}),
+                        students: data.students || JSON.parse(JSON.stringify(DEFAULT_STUDENTS)),
+                        scheduleSettings: {
+                            jpPerDay: { ...DEFAULT_SCHEDULE_SETTINGS.jpPerDay, ...((data.scheduleSettings && data.scheduleSettings.jpPerDay) || {}) },
+                            holidays: Array.isArray(data.scheduleSettings?.holidays) ? data.scheduleSettings.holidays : [],
+                            nonKbm: Array.isArray(data.scheduleSettings?.nonKbm) ? data.scheduleSettings.nonKbm : []
+                        },
+                        license: data.license || null,
+                        trial: data.trial || null
+                    };
+                    saveCaches();
                 }
+
+                hasInitialCloudSync = true;
+                await evaluateProStatus(true);
 
                 // Listener real-time config_school
                 onValue(configRef, async (snapshot) => {
@@ -1978,7 +2015,7 @@
                     }
                 });
 
-                // Listener real-time journals_smpn12
+                // Listener real-time journals_data
                 onValue(ref(rtdb, JOURNALS_PATH), (snapshot) => {
                     const val = snapshot.val();
                     const list = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })) : [];
@@ -1995,9 +2032,10 @@
                 console.error('Firebase init error:', err);
                 isManualFbConnect = false;
                 updateConnectionBadge(false);
+                await evaluateProStatus(true);
             }
         }
-
+        
         // =============================================================
         // 5. TOAST, CONFIRM MODAL & GANTI PASSWORD MANDIRI
         // =============================================================
@@ -3885,18 +3923,17 @@
                 return showToast('Ketik kata RESET dengan huruf kapital pada kolom konfirmasi.', 'error');
             }
 
+            if (!rtdb || !isCloudOnline) {
+                return showToast('Koneksi offline. Harap hubungkan ke internet untuk menghapus data di Cloud.', 'error');
+            }
+
             try {
+                await remove(ref(rtdb, JOURNALS_PATH));
                 allJournals = [];
                 saveCaches();
                 document.getElementById('adm-reset-confirm-input').value = '';
                 document.getElementById('adm-total-journals-count').textContent = '0';
-
-                if (rtdb && isCloudOnline) {
-                    await remove(ref(rtdb, JOURNALS_PATH));
-                    showToast('Seluruh catatan jurnal berhasil dibersihkan untuk Tahun Pelajaran baru!', 'success');
-                } else {
-                    showToast('Koneksi offline. Harap hubungkan ke internet untuk menghapus data di Cloud.', 'error');
-                }
+                showToast('Seluruh catatan jurnal berhasil dibersihkan untuk Tahun Pelajaran baru!', 'success');
             } catch (err) {
                 showToast('Gagal mereset jurnal di Cloud: ' + err.message, 'error');
             }
@@ -4499,14 +4536,30 @@
                     const trialRef = ref(cDb, `trials/${activeFb.projectId}`);
                     const snap = await get(trialRef);
 
+                    const rawName = (schoolConfig.schoolInfo?.namaSekolah || '').trim();
+                    const rawCity = (schoolConfig.schoolInfo?.kota || '').trim();
+                    const currentSchoolName = (rawName && rawName !== 'Nama Sekolah Anda') ? rawName : '';
+                    const currentCity = (rawCity && rawCity !== 'Nama Kota/Kabupaten') ? rawCity : '';
+
                     if (snap.exists() && snap.val().startedAt) {
                         startedAt = Number(snap.val().startedAt);
+                        if (
+                            currentSchoolName &&
+                            (snap.val().schoolName !== currentSchoolName || (currentCity && snap.val().city !== currentCity))
+                        ) {
+                            await set(ref(cDb, `trials/${activeFb.projectId}/schoolName`), currentSchoolName);
+                            await set(ref(cDb, `trials/${activeFb.projectId}/city`), currentCity || '-');
+                            await set(ref(cDb, `trials/${activeFb.projectId}/updatedAt`), now);
+                        }
                     } else {
                         const localFallback = await getValidStoredTrial('LOCAL_DEVICE');
                         startedAt = startedAt || localFallback || now;
                         await set(trialRef, {
                             startedAt,
-                            createdAt: now
+                            createdAt: now,
+                            schoolName: currentSchoolName || 'Belum Diisi',
+                            city: currentCity || '-',
+                            updatedAt: now
                         });
                     }
                     saveLicenseMeta({ lastVerifiedAt: now, offlineLaunches: 0 });
@@ -4702,8 +4755,44 @@
             }
         }
 
+        const DEVELOPER_WA_NUMBER = '628574111767';
+        let lastTriggeredProFeature = 'Lisensi Sekolah Pro';
+
+        window.contactDeveloperWhatsApp = function(source = 'modal') {
+            const info = schoolConfig.schoolInfo || DEFAULT_SCHOOL_INFO;
+            const activeFb = getActiveFirebaseConfig();
+            const schoolName = (info.namaSekolah && info.namaSekolah !== 'Nama Sekolah Anda')
+                ? info.namaSekolah
+                : '(Belum diisi)';
+            const city = (info.kota && info.kota !== 'Nama Kota/Kabupaten')
+                ? info.kota
+                : '-';
+            const projectId = isValidFirebaseConfig(activeFb)
+                ? activeFb.projectId
+                : '(Belum ditautkan)';
+
+            const messageLines = [
+                'Halo Admin Penyedia Aplikasi *Jurnal Mengajar*,',
+                'Kami ingin memesan/memperpanjang *Kode Lisensi Sekolah Pro*.',
+                '',
+                `*Nama Sekolah:* ${schoolName}`,
+                `*Kota/Kabupaten:* ${city}`,
+                `*Project ID Firebase:* ${projectId}`
+            ];
+
+            if (source === 'modal' && lastTriggeredProFeature) {
+                messageLines.push(`*Kebutuhan:* ${lastTriggeredProFeature}`);
+            }
+
+            messageLines.push('', 'Mohon informasi rincian biaya dan aktivasi. Terima kasih.');
+
+            const waUrl = `https://wa.me/${DEVELOPER_WA_NUMBER}?text=${encodeURIComponent(messageLines.join('\n'))}`;
+            window.open(waUrl, '_blank', 'noopener');
+        };
+
         window.requireProFeature = function(featureName = 'Fitur Pro') {
             if (isProActive) return true;
+            lastTriggeredProFeature = featureName;
             const titleEl = document.getElementById('pro-modal-feature-title');
             const descEl = document.getElementById('pro-modal-feature-desc');
             if (titleEl) titleEl.textContent = featureName;
@@ -4809,7 +4898,6 @@
         // Inisialisasi Awal
         window.addEventListener('DOMContentLoaded', () => {
             initFirebaseRTDB();
-            evaluateProStatus(true);
         });
 
         function initPWA() {
