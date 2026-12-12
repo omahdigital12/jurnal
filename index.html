@@ -90,6 +90,7 @@
                 padding: 5px 7px !important;
                 font-size: 10.5px !important;
                 vertical-align: top !important;
+                white-space: pre-line !important;
             }
             th {
                 background-color: #f1f5f9 !important;
@@ -895,7 +896,7 @@
                             </summary>
 
                             <div class="px-4 pb-4 pt-2 border-t border-slate-100 space-y-2.5">
-                                <p class="text-[10px] text-slate-500">Isi bagian yang diperlukan. Kolom yang dikosongkan tidak akan ditampilkan pada KOP cetak.</p>
+                                <p class="text-[10px] text-slate-500">Isi bagian yang diperlukan. Kolom yang dikosongkan tidak akan ditampilkan pada kop cetak.</p>
 
                                 <!-- Upload & Preview Logo KOP -->
                                 <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-3">
@@ -903,7 +904,7 @@
                                         <span class="text-[9px] text-slate-400 text-center leading-tight">Logo Bawaan</span>
                                     </div>
                                     <div class="flex-1 min-w-0 space-y-1.5">
-                                        <label class="block text-[11px] font-bold text-slate-700">Logo KOP (PNG / JPG)</label>
+                                        <label class="block text-[11px] font-bold text-slate-700">Logo Kop (PNG / JPG)</label>
                                         <input type="file" id="adm-kop-logo-input" accept="image/*" onchange="handleKopLogoUpload(event)"
                                             class="block w-full text-[11px] font-normal text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-blue-900 file:text-white hover:file:bg-blue-950 cursor-pointer">
                                         <div class="flex items-center justify-between">
@@ -1249,7 +1250,7 @@
                         <p class="text-[11px] text-indigo-900/80 leading-relaxed">
                             Salin (Copy) kolom daftar nama siswa dari Excel, lalu tempel (Paste) pada kotak di bawah ini (1 nama per baris):
                         </p>
-                        <textarea id="adm-bulk-students-textarea" rows="4" placeholder="Contoh:&#10;Adinda Pertiwi&#10;Agustia Asofa&#10;Alindra Al Ghozali"
+                        <textarea id="adm-bulk-students-textarea" rows="4" placeholder="Contoh:&#10;Chelsea Islan&#10;Nicholas Saputra&#10;Reza Rahardian"
                             class="w-full p-2.5 bg-white border border-indigo-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-600"></textarea>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="importBulkStudents('append')" class="py-2 px-3 bg-white border border-indigo-300 text-indigo-900 font-bold rounded-xl text-[11px] hover:bg-indigo-100">
@@ -1299,7 +1300,7 @@
                             </button>
                         </div>
                         <p class="text-[10px] text-slate-400 leading-relaxed">
-                            Satu kode lisensi otomatis membuka fitur Pro (Rekap PDF/Excel, Dasbor Kepsek & Kurikulum, Kustomisasi KOP) untuk seluruh guru di sekolah ini.
+                            Satu kode lisensi otomatis membuka fitur Pro (Rekap PDF/Excel, Dasbor Kepsek & Kurikulum, Kustomisasi Kop) untuk seluruh guru di sekolah ini.
                         </p>
                     </div>
 
@@ -1624,23 +1625,23 @@
             kopEmail: "info@sekolah.sch.id",
             kopWebsite: "https://sekolah.sch.id",
             kopLogoBase64: "",
-            kota: "Nama Kota",
+            kota: "Nama Kota/Kabupaten",
             tahunPelajaran: "2026/2027",
             semester: "Ganjil",
-            kepalaSekolahNama: "Nama Kepala Sekolah, M.Pd.",
-            kepalaSekolahNip: "19800101 200501 1 001",
+            kepalaSekolahNama: "Nama Kepala Sekolah",
+            kepalaSekolahNip: "198001012005011001",
             defaultGuruPass: "123456",
             adminPass: "admin123"
         };
 
         const DEFAULT_TEACHERS = [
-            { id: 'KS01', nama: 'Nama Kepala Sekolah, M.Pd.', nip: '198001012005011001', nipFormatted: '19800101 200501 1 001', role: 'kepsek', mapel: 'Kepala Sekolah', password: '123456' },
-            { id: 'KR01', nama: 'Nama Waka Kurikulum, S.Pd.', nip: '198202022006042002', nipFormatted: '19820202 200604 2 002', role: 'waka', mapel: 'Matematika', password: '123456' },
-            { id: 'G01', nama: 'Guru Contoh, S.Pd.', nip: '199003032019031003', nipFormatted: '19900303 201903 1 003', role: 'guru', mapel: 'Bahasa Indonesia', password: '123456' }
+            { id: 'KS01', nama: 'Nama Kepala Sekolah', nip: '198001012005011001', nipFormatted: '19800101 200501 1 001', role: 'kepsek', mapel: 'Kepala Sekolah', password: '123456' },
+            { id: 'KR01', nama: 'Nama Waka Kurikulum', nip: '198202022006042002', nipFormatted: '19820202 200604 2 002', role: 'waka', mapel: 'Matematika', password: '123456' },
+            { id: 'G01', nama: 'Nama Guru', nip: '199003032019031003', nipFormatted: '19900303 201903 1 003', role: 'guru', mapel: 'Bahasa Indonesia', password: '123456' }
         ];
 
         const DEFAULT_STUDENTS = {
-            "VII A": ["Siswa Contoh 1", "Siswa Contoh 2", "Siswa Contoh 3"]
+            "VII A": ["Nama Siswa 1", "Nama Siswa 2", "Nama Siswa 3"]
         };
 
         const MASTER_PERIODS = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -1930,10 +1931,15 @@
                 const initialSnap = await get(configRef);
                 if (!initialSnap.exists()) {
                     const seedPayload = {
-                        schoolInfo: { ...DEFAULT_SCHOOL_INFO },
-                        teachers: JSON.parse(JSON.stringify(DEFAULT_TEACHERS)),
-                        students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS)),
-                        scheduleSettings: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_SETTINGS))
+                        schoolInfo: { ...DEFAULT_SCHOOL_INFO, ...(schoolConfig.schoolInfo || {}) },
+                        teachers: (schoolConfig.teachers && schoolConfig.teachers.length > 0)
+                            ? schoolConfig.teachers
+                            : JSON.parse(JSON.stringify(DEFAULT_TEACHERS)),
+                        students: (schoolConfig.students && Object.keys(schoolConfig.students).length > 0)
+                            ? schoolConfig.students
+                            : JSON.parse(JSON.stringify(DEFAULT_STUDENTS)),
+                        scheduleSettings: schoolConfig.scheduleSettings || JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_SETTINGS)),
+                        trial: schoolConfig.trial || null
                     };
                     await set(configRef, seedPayload);
                     schoolConfig = seedPayload;
@@ -2601,7 +2607,10 @@
                         ? `${activeClass} text-white font-extrabold shadow-sm`
                         : 'bg-slate-100 text-slate-500 hover:bg-slate-200 font-semibold';
 
-                const safeNameAttr = item.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                const safeNameAttr = item.name
+                    .replace(/\\/g, '\\\\')
+                    .replace(/'/g, "\\'")
+                    .replace(/"/g, '&quot;');
 
                 return `
                     <div class="p-2 rounded-xl border ${rowBg} flex items-center justify-between gap-2 transition">
@@ -4314,13 +4323,23 @@
             showToast('Menghubungkan ke Firebase Cloud...', 'info');
 
             await initFirebaseRTDB();
+            await evaluateProStatus(false);
             renderAdminFirebaseStatus();
 
             // Jika database baru masih kosong, langsung unggah data sekolah saat ini ke Cloud
             setTimeout(async () => {
-                if (rtdb && isCloudOnline) {
-                    await persistConfigToFirebase('Berhasil terhubung & menyinkronkan data ke Firebase Cloud!');
+            try {
+                const existingSnap = await get(ref(rtdb, CONFIG_PATH));
+                if (!existingSnap.exists()) {
+                // Database masih kosong (setup sekolah baru), aman untuk unggah config awal
+                await persistConfigToFirebase();
+                } else {
+                // Database sudah berisi data sekolah, biarkan listener mengambil data dari Cloud
+                console.log('Data sekolah ditemukan di Cloud, melewati unggah config default.');
                 }
+            } catch (err) {
+                console.error('Gagal memeriksa konfigurasi Firebase:', err);
+            }
             }, 1200);
         };
 
@@ -4374,6 +4393,7 @@
                 }
                 updateConnectionBadge(false);
                 renderAdminFirebaseStatus();
+                await evaluateProStatus(false);
                 showToast('Koneksi Firebase diputuskan dari perangkat ini.', 'info');
             });
         };
@@ -4553,8 +4573,16 @@
         }
 
         async function evaluateProStatus(countOfflineSession = false) {
+            const wasPro = isProActive;
             const lic = schoolConfig.license;
             const activeFb = getActiveFirebaseConfig();
+
+            const syncViewOnProChange = () => {
+                if (activeAccount && wasPro !== isProActive) {
+                    if (activeViewMode === 'admin') renderAdminDashboard();
+                    else activateViewForRole(activeViewMode);
+                }
+            };
 
             // 1. Cek apakah sekolah sudah memiliki Lisensi Berbayar yang valid
             if (lic && lic.code && lic.validUntil && lic.signature && isValidFirebaseConfig(activeFb)) {
@@ -4575,6 +4603,7 @@
                                     isTrialMode = false;
                                     proStatusInfo = { active: false, reason: 'Lisensi dinonaktifkan oleh penyedia', validUntil: remote.validUntil };
                                     renderAdminLicenseUI();
+                                    syncViewOnProChange(); // <-- Tambahkan ini
                                     return false;
                                 }
                                 if (remote.validUntil && remote.validUntil !== lic.validUntil) {
@@ -4583,6 +4612,13 @@
                                     schoolConfig.license.signature = newSig;
                                     await persistConfigToFirebase('');
                                 }
+                            } else {
+                                isProActive = false;
+                                isTrialMode = false;
+                                proStatusInfo = { active: false, reason: 'Kode lisensi tidak ditemukan di server pusat', validUntil: lic.validUntil };
+                                renderAdminLicenseUI();
+                                syncViewOnProChange(); // <-- Tambahkan ini
+                                return false;
                             }
                             saveLicenseMeta({ lastVerifiedAt: now, offlineLaunches: 0 });
                         } catch (err) {}
@@ -4600,6 +4636,7 @@
                             isTrialMode = false;
                             proStatusInfo = { active: false, reason: 'Jam perangkat tidak sesuai, hubungkan ke internet', validUntil: lic.validUntil };
                             renderAdminLicenseUI();
+                            syncViewOnProChange(); // <-- Tambahkan ini
                             return false;
                         }
                         if ((now - lastVerified) > sevenDaysMs || launches > 15) {
@@ -4607,6 +4644,7 @@
                             isTrialMode = false;
                             proStatusInfo = { active: false, reason: 'Batas offline tercapai, sambungkan internet untuk verifikasi', validUntil: lic.validUntil };
                             renderAdminLicenseUI();
+                            syncViewOnProChange(); // <-- Tambahkan ini
                             return false;
                         }
                     }
@@ -4617,6 +4655,7 @@
                         isTrialMode = false;
                         proStatusInfo = { active: false, reason: `Masa aktif berakhir pada ${formatDateIndo(schoolConfig.license.validUntil)}`, validUntil: schoolConfig.license.validUntil };
                         renderAdminLicenseUI();
+                        syncViewOnProChange(); // <-- Tambahkan ini
                         return false;
                     }
 
@@ -4628,14 +4667,14 @@
                         validUntil: schoolConfig.license.validUntil
                     };
                     renderAdminLicenseUI();
-                    if (activeAccount) activateViewForRole(activeViewMode);
+                    syncViewOnProChange();
                     return true;
                 }
             }
 
             // 2. Jika belum ada lisensi berbayar, jalankan Uji Coba Gratis 15 Hari
             const trialOk = await evaluateTrialStatus(activeFb, countOfflineSession);
-            if (activeAccount) activateViewForRole(activeViewMode);
+            syncViewOnProChange();
             return trialOk;
         }
 
@@ -4729,7 +4768,7 @@
 
                 const remote = snap.val();
                 const remoteStatus = String(remote.status || '').trim().toLowerCase();
-                if (remote.status !== 'active') {
+                if (remoteStatus !== 'active') {
                     return showToast('Kode lisensi ini berstatus tidak aktif / diblokir.', 'error');
                 }
 
