@@ -432,7 +432,7 @@
                     <div class="w-full grid grid-cols-2 gap-1 bg-black/25 p-1 rounded-xl">
                         <button type="button" id="btn-mode-kurikulum" onclick="switchWakaView('waka')"
                             class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-indigo-950 shadow-sm transition">
-                            Waka Kurikulum
+                            Waka / Koord. Kurikulum
                         </button>
                         <button type="button" id="btn-mode-guru" onclick="switchWakaView('guru')"
                             class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-indigo-100 hover:text-white transition">
@@ -512,7 +512,7 @@
                             <!-- Mata Pelajaran -->
                             <div>
                                 <label for="g-mapel" class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran <span class="text-rose-500">*</span></label>
-                                <input type="text" id="g-mapel" required
+                                <input type="text" id="g-mapel" required placeholder="Ketik nama mata pelajaran..."
                                     class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
                             </div>
 
@@ -877,7 +877,7 @@
                                 </div>
 
                                 <div class="pt-2 border-t border-slate-100 space-y-1.5">
-                                    <h4 class="text-[11px] font-extrabold text-indigo-900 uppercase tracking-wide">Waka Kurikulum</h4>
+                                    <h4 class="text-[11px] font-extrabold text-indigo-900 uppercase tracking-wide">Waka / Koordinator Kurikulum (Opsional di SD)</h4>
                                     <label class="block text-[11px] font-bold text-slate-700">Pilih Guru Pemangku Tugas</label>
                                     <select id="adm-waka-select" class="w-full px-3 py-2.5 bg-indigo-50/60 border border-indigo-200 rounded-xl text-xs font-normal text-indigo-950">
                                         <!-- Diisi dinamis dari daftar guru -->
@@ -1170,8 +1170,8 @@
                                         class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono font-normal text-slate-900">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Mata Pelajaran <span class="text-rose-500">*</span></label>
-                                    <input type="text" id="adm-t-mapel" required placeholder="Contoh: Matematika"
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Mapel / Tugas Kelas <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="adm-t-mapel" required placeholder="Contoh: Guru Kelas 4A / Matematika"
                                         class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                 </div>
                             </div>
@@ -1180,7 +1180,7 @@
                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Jabatan</label>
                                     <select id="adm-t-role" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                         <option value="guru">Guru</option>
-                                        <option value="waka">Waka Kurikulum</option>
+                                        <option value="waka">Waka / Koord. Kurikulum</option>
                                         <option value="kepsek">Kepala Sekolah</option>
                                     </select>
                                 </div>
@@ -1650,11 +1650,13 @@
         const DEFAULT_TEACHERS = [
             { id: 'KS01', nama: 'Nama Kepala Sekolah', nip: '198001012005011001', nipFormatted: '19800101 200501 1 001', role: 'kepsek', mapel: 'Kepala Sekolah', password: '123456' },
             { id: 'KR01', nama: 'Nama Waka Kurikulum', nip: '198202022006042002', nipFormatted: '19820202 200604 2 002', role: 'waka', mapel: 'Matematika', password: '123456' },
-            { id: 'G01', nama: 'Nama Guru', nip: '199003032019031003', nipFormatted: '19900303 201903 1 003', role: 'guru', mapel: 'Bahasa Indonesia', password: '123456' }
+            { id: 'G01', nama: 'Nama Guru', nip: '199003032019031003', nipFormatted: '19900303 201903 1 003', role: 'guru', mapel: 'Bahasa Indonesia', password: '123456' },
+            { id: 'G02', nama: 'Nama Guru', nip: '199104042020122004', nipFormatted: '19910404 202012 2 004', role: 'guru', mapel: 'Guru Kelas 4', password: '123456' }
         ];
 
         const DEFAULT_STUDENTS = {
-            "VII A": ["Nama Siswa 1", "Nama Siswa 2", "Nama Siswa 3"]
+            "VII A": ["Nama Siswa 1", "Nama Siswa 2", "Nama Siswa 3"],
+            "Kelas 4": ["Nama Siswa 1", "Nama Siswa 2", "Nama Siswa 3"]
         };
 
         const MASTER_PERIODS = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -2440,8 +2442,11 @@
             document.getElementById('guru-form-heading').textContent = 'Jurnal Mengajar';
             document.getElementById('btn-save-jurnal-text').textContent = 'Simpan & Kirim Jurnal';
 
+            const rawTugas = (activeAccount.mapel || '').trim();
+            const isGuruKelas = /^guru\s*kelas|^wali\s*kelas/i.test(rawTugas);
+
             document.getElementById('g-tanggal').value = getTodayStr();
-            document.getElementById('g-mapel').value = activeAccount.mapel || '';
+            document.getElementById('g-mapel').value = isGuruKelas ? '' : rawTugas;
             document.getElementById('g-metode').value = '';
             document.getElementById('g-materi').value = '';
             document.getElementById('g-catatan').value = '';
@@ -2449,6 +2454,11 @@
             const classes = getClassList();
             const kelasSelect = document.getElementById('g-kelas');
             kelasSelect.innerHTML = classes.map(c => `<option value="${c}">${c} (${(schoolConfig.students[c] || []).length} siswa)</option>`).join('');
+
+            if (isGuruKelas) {
+                const matchedClass = classes.find(c => rawTugas.toLowerCase().includes(c.toLowerCase()));
+                if (matchedClass) kelasSelect.value = matchedClass;
+            }
 
             renderGuruPeriodPills([]);
             onClassSelectionChange();
@@ -4076,9 +4086,14 @@
             if (list.length === 0) return showToast('Tidak ada data untuk dicetak.', 'error');
             const info = schoolConfig.schoolInfo;
             const nipDisplay = !activeAccount.nip ? 'Non-NIP' : `NIP. ${formatNipSpaced(activeAccount.nip)}`;
+
+            const rawTugas = (activeAccount.mapel || '').trim();
+            const isGuruKelas = /^guru\s*kelas|^wali\s*kelas/i.test(rawTugas);
+            const autoSignRole = isGuruKelas ? rawTugas : 'Guru Mata Pelajaran';
+
             triggerOfficialPrint({
                 title: `JURNAL KEGIATAN MENGAJAR GURU<br>TAHUN PELAJARAN ${escapeHTML(info.tahunPelajaran || '2026/2027')}`,
-                metaLeft: `<strong>Nama Guru:</strong> ${escapeHTML(activeAccount.nama)}<br><strong>Mata Pelajaran:</strong> ${escapeHTML(activeAccount.mapel)}`,
+                metaLeft: `<strong>Nama Guru:</strong> ${escapeHTML(activeAccount.nama)}<br><strong>${isGuruKelas ? 'Tugas Kelas' : 'Mata Pelajaran'}:</strong> ${escapeHTML(activeAccount.mapel)}`,
                 metaRight: `<strong>Semester:</strong> ${escapeHTML(info.semester || 'Ganjil')}<br><strong>Jumlah Catatan:</strong> ${list.length} Jurnal`,
                 headers: ['No', 'Hari/Tanggal', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Materi Pembelajaran', 'Metode/Media', 'Presensi', 'Siswa Tidak Hadir', 'Catatan'],
                 colWidths: [
@@ -4099,7 +4114,7 @@
                     (j.absentList || []).map(a => `${a.nama} (${a.status})`).join(', ') || 'Nihil',
                     j.catatan || '-'
                 ]),
-                signRole: 'Guru Mata Pelajaran',
+                signRole: autoSignRole,
                 signName: activeAccount.nama,
                 signNipText: nipDisplay
             });
