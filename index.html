@@ -1309,7 +1309,7 @@
                             Satu kode lisensi otomatis membuka fitur Pro (Rekap PDF/Excel, Dasbor Kepsek & Kurikulum, Kustomisasi Kop) untuk seluruh guru di sekolah ini.
                         </p>
                         <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-slate-600">Belum punya kode? WA: <strong class="font-mono text-slate-900 select-all">0857-4111-1767</strong></span>
+                            <span class="text-[11px] text-slate-600">Belum punya kode lisensi?</span>
                             <button type="button" onclick="contactDeveloperWhatsApp('admin')"
                                 class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold rounded-xl text-[11px] shrink-0 transition">
                                 Chat WhatsApp
@@ -1528,7 +1528,7 @@
         const LICENSE_SECRET_SALT = "JM_PRO_SALT_2026_#9921";
         const LICENSE_META_STORAGE_KEY = "jurnal_mengajar_lic_meta_v1";
         const LOCAL_TRIAL_STORAGE_KEY = "jurnal_mengajar_trial_v1";
-        const TRIAL_DURATION_DAYS = 15;
+        const TRIAL_DURATION_DAYS = 30;
         let isTrialMode = false;
         let trialDaysRemaining = 0;
 
@@ -4592,7 +4592,7 @@
                 }
             }
 
-            // Hitung sisa masa uji coba 15 hari
+            // Hitung sisa masa uji coba 30 hari
             const trialDurationMs = TRIAL_DURATION_DAYS * 24 * 60 * 60 * 1000;
             const endAt = startedAt + trialDurationMs;
             const remainingMs = endAt - now;
@@ -4612,13 +4612,13 @@
                 return true;
             }
 
-            // Masa uji coba 15 hari habis -> kunci fitur Pro
+            // Masa uji coba 30 hari habis -> kunci fitur Pro
             isProActive = false;
             isTrialMode = false;
             trialDaysRemaining = 0;
             proStatusInfo = {
                 active: false,
-                reason: 'Masa uji coba 15 hari berakhir. Masukkan kode lisensi untuk membuka kembali fitur Pro.',
+                reason: 'Masa uji coba 30 hari berakhir. Masukkan kode lisensi untuk membuka kembali fitur Pro.',
                 validUntil: null
             };
             renderAdminLicenseUI();
