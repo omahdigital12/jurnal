@@ -74,7 +74,7 @@
                 margin: 0 !important;
                 padding: 0 !important;
             }
-            #app-shell, #toast-container, #confirm-modal, #password-modal, #pro-upgrade-modal, #pwa-install-banner { /* <-- PERUBAHAN DI SINI */
+            #app-shell, #toast-container, #confirm-modal, #password-modal, #pwa-install-banner {
                 display: none !important;
             }
             #print-area {
@@ -2303,11 +2303,7 @@
 
             document.getElementById('app-header').className = `sticky top-0 z-30 text-white px-3.5 py-3 shadow-md ${headerBgMap[acc.role] || 'bg-blue-900'}`;
             document.getElementById('header-badge-initials').textContent = initialsMap[acc.role] || 'US';
-
-            const rolePill = document.getElementById('header-role-pill');
-            rolePill.textContent = roleLabelMap[acc.role] || 'PENGGUNA';
-            rolePill.classList.remove('hidden');
-
+            document.getElementById('header-role-pill').textContent = roleLabelMap[acc.role] || 'PENGGUNA';
             document.getElementById('header-user-name').textContent = acc.nama;
             document.getElementById('header-user-nip').textContent = acc.role === 'admin'
                 ? `${schoolConfig.schoolInfo.namaSekolah}`
