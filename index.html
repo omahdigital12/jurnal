@@ -99,6 +99,20 @@
                 font-weight: 700 !important;
                 text-align: center !important;
             }
+            table.meta-table {
+                width: auto !important;
+            }
+            table.meta-table td {
+                border: none !important;
+                padding: 1px 6px 1px 0 !important;
+                font-size: 11px !important;
+                line-height: 1.35 !important;
+                vertical-align: top !important;
+                white-space: normal !important;
+            }
+            table.meta-table td:last-child {
+                padding-right: 0 !important;
+            }
         }
     </style>
 </head>
@@ -1163,6 +1177,7 @@
                                 <input type="text" id="adm-t-nama" required placeholder="Contoh: Budi Santoso, S.Pd."
                                     class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                             </div>
+                            <!-- Baris 1: NIP & Mapel / Tugas Kelas (2 kolom) -->
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">NIP</label>
@@ -1175,6 +1190,8 @@
                                         class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
                                 </div>
                             </div>
+
+                            <!-- Baris 2: Jabatan & Password Akun (2 kolom) -->
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Jabatan</label>
@@ -1189,6 +1206,14 @@
                                     <input type="text" id="adm-t-pass" placeholder="Default: 123456"
                                         class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono font-normal text-slate-900">
                                 </div>
+                            </div>
+
+                            <!-- Baris 3: Tugas Tambahan Wali Kelas (1 baris penuh) -->
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Tugas Tambahan Wali Kelas (SMP/SMA)</label>
+                                <select id="adm-t-walikelas" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-normal text-slate-900">
+                                    <option value="">-- Bukan Wali Kelas --</option>
+                                </select>
                             </div>
                             <button type="submit" id="adm-t-submit-btn" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-sm transition">
                                 + Tambahkan ke Daftar Guru
@@ -1472,9 +1497,9 @@
         <h3 style="margin: 0 0 6px 0; text-align: center; font-size: 13px; text-transform: uppercase; font-weight: 700;" id="print-doc-title">JURNAL KEGIATAN MENGAJAR GURU</h3>
 
         <!-- Identitas Kiri & Kanan -->
-        <div style="display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 11px; line-height: 1.3;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; font-size: 11px;">
             <div id="print-meta-left"></div>
-            <div id="print-meta-right" style="text-align: right;"></div>
+            <div id="print-meta-right" style="text-align: left;"></div>
         </div>
 
         <!-- Tabel Data Jurnal -->
@@ -3406,6 +3431,7 @@
                     .join('');
 
             // Populate Tab 2: Guru & Password
+            populateAdminWaliKelasDropdown();
             renderAdminTeachersList();
 
             // Populate Tab 3: Siswa & Rombel
@@ -3682,10 +3708,22 @@
         });
 
         // Admin Tab 2: Kelola Guru & Reset Password
+        function populateAdminWaliKelasDropdown() {
+            const wkSel = document.getElementById('adm-t-walikelas');
+            if (!wkSel) return;
+            const curWk = wkSel.value;
+            wkSel.innerHTML = `<option value="">-- Bukan Wali Kelas --</option>` +
+                getClassList().map(c => `<option value="${c}">Wali Kelas ${escapeHTML(c)}</option>`).join('');
+            wkSel.value = curWk;
+        }
+
+        // Ganti fungsi renderAdminTeachersList dengan versi ini (ada badge WALI KELAS)
         window.renderAdminTeachersList = function() {
             const kw = (document.getElementById('adm-search-teacher')?.value || '').toLowerCase().trim();
             const list = (schoolConfig.teachers || []).filter(t =>
-                t.nama.toLowerCase().includes(kw) || (t.mapel || '').toLowerCase().includes(kw)
+                t.nama.toLowerCase().includes(kw) ||
+                (t.mapel || '').toLowerCase().includes(kw) ||
+                (t.waliKelas || '').toLowerCase().includes(kw)
             );
             document.getElementById('adm-teacher-count').textContent = (schoolConfig.teachers || []).length;
             const defPass = schoolConfig.schoolInfo.defaultGuruPass || '123456';
@@ -3695,6 +3733,10 @@
                 const roleBadge = t.role === 'kepsek' ? '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[9px]">KEPSEK</span>'
                     : t.role === 'waka' ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold text-[9px]">WAKA KUR</span>'
                     : '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[9px]">GURU</span>';
+
+                const wkBadge = t.waliKelas
+                    ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[9px]">WALI KELAS ${escapeHTML(t.waliKelas)}</span>`
+                    : '';
 
                 const pwBadge = isDefaultPw
                     ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[9px] font-bold">Password Default</span>`
@@ -3706,6 +3748,7 @@
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     ${roleBadge}
+                                    ${wkBadge}
                                     ${pwBadge}
                                 </div>
                                 <h4 class="font-bold text-xs text-slate-900 mt-1">${escapeHTML(t.nama)}</h4>
@@ -3728,6 +3771,7 @@
             }).join('');
         };
 
+        // Ganti listener submit #admin-teacher-form dengan versi ini
         document.getElementById('admin-teacher-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const editId = document.getElementById('adm-t-id').value;
@@ -3735,12 +3779,20 @@
             const rawNip = document.getElementById('adm-t-nip').value.replace(/\s+/g, '').trim();
             const mapel = document.getElementById('adm-t-mapel').value.trim();
             const role = document.getElementById('adm-t-role').value;
+            const waliKelas = document.getElementById('adm-t-walikelas').value;
             const passInput = document.getElementById('adm-t-pass').value.trim();
             const defPass = schoolConfig.schoolInfo.defaultGuruPass || '123456';
 
             if (role === 'waka') {
                 schoolConfig.teachers.forEach(t => {
                     if (t.role === 'waka' && t.id !== editId) t.role = 'guru';
+                });
+            }
+
+            // Pastikan 1 kelas hanya memiliki 1 wali kelas
+            if (waliKelas) {
+                schoolConfig.teachers.forEach(t => {
+                    if (t.waliKelas === waliKelas && t.id !== editId) t.waliKelas = '';
                 });
             }
 
@@ -3754,6 +3806,7 @@
                         nipFormatted: formatNipSpaced(rawNip),
                         mapel,
                         role,
+                        waliKelas,
                         password: passInput || schoolConfig.teachers[idx].password || defPass
                     };
                 }
@@ -3765,6 +3818,7 @@
                     nipFormatted: formatNipSpaced(rawNip),
                     mapel,
                     role,
+                    waliKelas,
                     password: passInput || defPass
                 });
             }
@@ -3774,6 +3828,7 @@
             renderAdminDashboard();
         });
 
+        // Ganti fungsi adminEditTeacher dan resetAdminTeacherForm
         window.adminEditTeacher = function(id) {
             const t = schoolConfig.teachers.find(x => x.id === id);
             if (!t) return;
@@ -3782,6 +3837,7 @@
             document.getElementById('adm-t-nip').value = t.nip || '';
             document.getElementById('adm-t-mapel').value = t.mapel || '';
             document.getElementById('adm-t-role').value = t.role || 'guru';
+            document.getElementById('adm-t-walikelas').value = t.waliKelas || '';
             document.getElementById('adm-t-pass').value = t.password || '';
 
             document.getElementById('adm-teacher-form-title').textContent = 'Edit Data Guru';
@@ -3796,6 +3852,7 @@
             document.getElementById('adm-t-nip').value = '';
             document.getElementById('adm-t-mapel').value = '';
             document.getElementById('adm-t-role').value = 'guru';
+            document.getElementById('adm-t-walikelas').value = '';
             document.getElementById('adm-t-pass').value = '';
             document.getElementById('adm-teacher-form-title').textContent = 'Tambah Guru';
             document.getElementById('adm-t-submit-btn').textContent = '+ Tambahkan ke Daftar Guru';
@@ -4007,6 +4064,18 @@
             showToast(`File ${filename} berhasil diunduh!`, 'success');
         }
 
+        function buildMetaTable(rows) {
+            return `<table class="meta-table" style="border-collapse: collapse;">` +
+                rows.map(([label, value]) => `
+                    <tr>
+                        <td style="font-weight: 700; padding-right: 6px !important; white-space: nowrap !important;">${escapeHTML(label)}</td>
+                        <td style="font-weight: 700; padding-right: 6px !important; width: 10px;">:</td>
+                        <td>${escapeHTML(value)}</td>
+                    </tr>
+                `).join('') +
+            `</table>`;
+        }
+
         function triggerOfficialPrint({ title, metaLeft, metaRight, headers, rows, colWidths = [], signRole, signName, signNipText, hideLeftSign = false }) {
             const info = schoolConfig.schoolInfo || DEFAULT_SCHOOL_INFO;
 
@@ -4135,8 +4204,14 @@
 
             triggerOfficialPrint({
                 title: `JURNAL KEGIATAN MENGAJAR GURU<br>TAHUN PELAJARAN ${escapeHTML(info.tahunPelajaran || '2026/2027')}`,
-                metaLeft: `<strong>Nama Guru:</strong> ${escapeHTML(activeAccount.nama)}<br><strong>${isGuruKelas ? 'Tugas Kelas' : 'Mata Pelajaran'}:</strong> ${escapeHTML(activeAccount.mapel)}`,
-                metaRight: `<strong>Semester:</strong> ${escapeHTML(info.semester || 'Ganjil')}<br><strong>Jumlah Catatan:</strong> ${list.length} Jurnal`,
+                metaLeft: buildMetaTable([
+                    ['Nama Guru', activeAccount.nama],
+                    [isGuruKelas ? 'Tugas Kelas' : 'Mata Pelajaran', activeAccount.mapel]
+                ]),
+                metaRight: buildMetaTable([
+                    ['Semester', info.semester || 'Ganjil'],
+                    ['Jumlah Catatan', `${list.length} Jurnal`]
+                ]),
                 headers: ['No', 'Hari/Tanggal', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Materi Pembelajaran', 'Metode/Media', 'Presensi', 'Siswa Tidak Hadir', 'Catatan'],
                 colWidths: [
                     '3.5%',  // 1. No
@@ -4195,8 +4270,14 @@
 
             triggerOfficialPrint({
                 title: `REKAPITULASI JURNAL MENGAJAR<br>TAHUN PELAJARAN ${escapeHTML(info.tahunPelajaran || '2026/2027')}`,
-                metaLeft: `<strong>Nama Sekolah:</strong> ${escapeHTML(info.namaSekolah)}<br><strong>Periode:</strong> ${periodeText}`,
-                metaRight: `<strong>Semester:</strong> ${escapeHTML(info.semester || 'Ganjil')}<br><strong>Total Jurnal Masuk:</strong> ${list.length} Jurnal`,
+                metaLeft: buildMetaTable([
+                    ['Nama Sekolah', info.namaSekolah],
+                    ['Periode', periodeText]
+                ]),
+                metaRight: buildMetaTable([
+                    ['Semester', info.semester || 'Ganjil'],
+                    ['Total Jurnal Masuk', `${list.length} Jurnal`]
+                ]),
                 headers: ['No', 'Hari/Tanggal', 'Nama Guru', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Materi', 'Metode/Media', 'Presensi', 'Siswa Tidak Hadir'],
                 colWidths: [
                     '3.5%',  // 1. No
@@ -4335,36 +4416,50 @@
             let rightSignName = activeAccount.nama;
             let rightSignNip = !activeAccount.nip ? 'Non-NIP' : `NIP. ${formatNipSpaced(activeAccount.nip)}`;
 
-            // Khusus SD/MI (dicetak oleh Kepala Sekolah): tanda tangan kanan otomatis memakai Guru Kelas
-            if (activeAccount.role === 'kepsek') {
-                if (selectedClass) {
-                    const normSelected = selectedClass.toLowerCase().replace(/^kelas\s*/i, '').trim();
-                    const guruKelasList = (schoolConfig.teachers || []).filter(t =>
+            if (selectedClass) {
+                const normSelected = selectedClass.toLowerCase().replace(/^kelas\s*/i, '').trim();
+                const teachersList = schoolConfig.teachers || [];
+
+                // 1. Cari berdasarkan properti waliKelas (untuk SMP/SMA/SMK yang dicetak via Kurikulum/Kepsek)
+                let waliAcc = teachersList.find(t => 
+                    t.waliKelas && t.waliKelas.toLowerCase().replace(/^kelas\s*/i, '').trim() === normSelected
+                );
+
+                // 2. Fallback: Cari berdasarkan mapel "Guru Kelas / Wali Kelas" (untuk SD/MI)
+                if (!waliAcc) {
+                    const guruKelasList = teachersList.filter(t =>
                         /^guru\s*kelas|^wali\s*kelas/i.test((t.mapel || '').trim())
                     );
-                    const guruKelasAcc = guruKelasList.find(t => {
+                    waliAcc = guruKelasList.find(t => {
                         const normTugasClass = t.mapel.toLowerCase().replace(/^(guru|wali)\s*kelas\s*/i, '').trim();
                         return normTugasClass === normSelected;
                     }) || guruKelasList.find(t => t.mapel.toLowerCase().includes(selectedClass.toLowerCase()));
-
-                    if (guruKelasAcc) {
-                        rightSignRole = guruKelasAcc.mapel;
-                        rightSignName = guruKelasAcc.nama;
-                        rightSignNip = !guruKelasAcc.nip ? 'Non-NIP' : `NIP. ${formatNipSpaced(guruKelasAcc.nip)}`;
-                    } else {
-                        rightSignRole = `Guru Kelas ${selectedClass}`;
-                        rightSignName = '........................................';
-                        rightSignNip = 'NIP. ....................................';
-                    }
-                } else {
-                    rightSignRole = 'Koordinator Kelas';
                 }
+
+                if (waliAcc) {
+                    rightSignRole = waliAcc.waliKelas ? `Wali Kelas ${selectedClass}` : waliAcc.mapel;
+                    rightSignName = waliAcc.nama;
+                    rightSignNip = !waliAcc.nip ? 'Non-NIP' : `NIP. ${formatNipSpaced(waliAcc.nip)}`;
+                } else if (activeAccount.role === 'kepsek') {
+                    // Fallback jika Kepsek SD mencetak tapi guru kelasnya belum diisi
+                    rightSignRole = `Guru Kelas ${selectedClass}`;
+                    rightSignName = '........................................';
+                    rightSignNip = 'NIP. ....................................';
+                }
+            } else if (activeAccount.role === 'kepsek') {
+                rightSignRole = 'Koordinator Kelas';
             }
 
             triggerOfficialPrint({
                 title: `JURNAL KELAS<br>TAHUN PELAJARAN ${escapeHTML(info.tahunPelajaran || '2026/2027')}`,
-                metaLeft: `<strong>Kelas:</strong> ${escapeHTML(kelasLabel)}<br><strong>Periode:</strong> ${escapeHTML(periodeText)}`,
-                metaRight: `<strong>Semester:</strong> ${escapeHTML(info.semester || 'Ganjil')}<br><strong>Persentase KBM:</strong> ${persentaseKbm}% (${filledSlots}/${effectiveSlots} JP)`,
+                metaLeft: buildMetaTable([
+                    ['Kelas', kelasLabel],
+                    ['Periode', periodeText]
+                ]),
+                metaRight: buildMetaTable([
+                    ['Semester', info.semester || 'Ganjil'],
+                    ['Persentase KBM', `${persentaseKbm}% (${filledSlots}/${effectiveSlots} JP)`]
+                ]),
                 headers: ['No', 'Hari/Tanggal', 'Jam Ke', 'Guru Pengajar', 'Mata Pelajaran', 'Materi Pembelajaran', 'Presensi', 'Siswa Tidak Hadir'],
                 colWidths: [
                     '4%',   // 1. No
