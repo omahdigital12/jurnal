@@ -15,6 +15,8 @@
     <link rel="apple-touch-icon" href="./icon-192.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SheetJS untuk Ekspor Excel (.xlsx) Asli -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
@@ -530,17 +532,17 @@
                                     class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
                             </div>
 
-                            <!-- Materi Pokok / Tujuan Pembelajaran -->
+                            <!-- Tujuan Pembelajaran/Materi -->
                             <div>
-                                <label for="g-materi" class="block text-xs font-bold text-slate-700 mb-1">Materi Pembelajaran <span class="text-rose-500">*</span></label>
-                                <textarea id="g-materi" rows="2" placeholder="Tuliskan materi pembelajaran hari ini..." required
+                                <label for="g-materi" class="block text-xs font-bold text-slate-700 mb-1">Tujuan Pembelajaran/Materi <span class="text-rose-500">*</span></label>
+                                <textarea id="g-materi" rows="2" placeholder="Tuliskan tujuan pembelajaran/materi hari ini..." required
                                     class="block w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"></textarea>
                             </div>
 
-                            <!-- Metode / Media Pembelajaran -->
+                            <!-- Strategi/Model/Metode Pembelajaran -->
                             <div>
-                                <label for="g-metode" class="block text-xs font-bold text-slate-700 mb-1">Metode / Media <span class="text-rose-500">*</span></label>
-                                <input type="text" id="g-metode" placeholder="Contoh: Diskusi kelompok, LKPD, Slide PPT..." required
+                                <label for="g-metode" class="block text-xs font-bold text-slate-700 mb-1">Strategi/Model/Metode<span class="text-rose-500">*</span></label>
+                                <input type="text" id="g-metode" placeholder="Contoh: Saintifik, PBL, Diskusi kelompok..." required
                                     class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
                             </div>
                             <!-- PRESENSI PER NAMA SISWA INTERAKTIF -->
@@ -618,7 +620,7 @@
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="exportGuruCSV()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                                <span>Unduh Excel (CSV)</span>
+                                <span>Unduh Excel (.xlsx)</span>
                             </button>
                             <button type="button" onclick="printGuruPDF()" class="py-2.5 px-3 bg-blue-900 hover:bg-blue-950 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -731,7 +733,7 @@
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" onclick="exportKepsekCSV()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                            <span>Unduh Exel (CSV)</span>
+                            <span>Unduh Excel (.xlsx)</span>
                         </button>
                         <button type="button" onclick="printKepsekPDF()" class="py-2.5 px-3 bg-blue-900 hover:bg-blue-950 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -799,7 +801,7 @@
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" onclick="exportKurikulumCSV()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                        <span>Unduh Exel (CSV)</span>
+                        <span>Unduh Excel (.xlsx)</span>
                     </button>
                     <button type="button" onclick="printKurikulumPDF()" class="py-2.5 px-3 bg-indigo-900 hover:bg-indigo-950 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -2926,7 +2928,7 @@
                         </div>
 
                         <p class="text-xs text-slate-700 leading-relaxed"><strong>Materi:</strong> ${escapeHTML(item.materi)}</p>
-                        ${item.metode ? `<p class="text-xs text-slate-700 leading-relaxed"><strong>Metode/Media:</strong> ${escapeHTML(item.metode)}</p>` : ''}
+                        ${item.metode ? `<p class="text-xs text-slate-700 leading-relaxed"><strong>Strategi/Model/Metode:</strong> ${escapeHTML(item.metode)}</p>` : ''}
                         <p class="text-[11px] text-slate-600"><strong>Siswa Tidak Hadir:</strong> ${escapeHTML(absText)}</p>
                         ${item.catatan ? `<p class="text-[11px] text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-100"><strong>Catatan:</strong> ${escapeHTML(item.catatan)}</p>` : ''}
 
@@ -3189,7 +3191,7 @@
                             </div>
                             <div class="text-[11px] font-semibold text-slate-700">${escapeHTML(j.mapel)} — <span class="font-normal text-slate-500">${formatDateIndo(j.tanggal)}</span></div>
                             <p class="text-xs text-slate-600 leading-snug">${escapeHTML(j.materi)}</p>
-                            ${j.metode ? `<p class="text-[11px] text-slate-500"><strong>Metode/Media:</strong> ${escapeHTML(j.metode)}</p>` : ''}
+                            ${j.metode ? `<p class="text-[11px] text-slate-500"><strong>Strategi/Model/Metode:</strong> ${escapeHTML(j.metode)}</p>` : ''}
                             <div class="text-[10px] font-bold text-slate-500 pt-1">
                                 H: ${j.hadir} | S: ${j.sakit} | I: ${j.izin} | A: ${j.alpha}
                                 ${absNames ? `<span class="block text-rose-700 font-semibold mt-0.5">Absen: ${escapeHTML(absNames)}</span>` : ''}
@@ -3992,7 +3994,7 @@
         window.exportAllJournalsCSVAdmin = function() {
             if (!requireProFeature('Ekspor Arsip Excel Semua Jurnal')) return;
             if (allJournals.length === 0) return showToast('Belum ada catatan jurnal untuk diunduh.', 'error');
-            const headers = ['No', 'Tahun Pelajaran', 'Semester', 'Tanggal', 'Nama Guru', 'NIP', 'Kelas', 'Jam Ke', 'Mapel', 'Materi', 'Metode/Media', 'Hadir', 'Sakit', 'Izin', 'Alpha', 'Siswa Tidak Hadir', 'Catatan'];
+            const headers = ['No', 'Tahun Pelajaran', 'Semester', 'Tanggal', 'Nama Guru', 'NIP', 'Kelas', 'Jam Ke', 'Mapel', 'Materi', 'Strategi/Model/Metode', 'Hadir', 'Sakit', 'Izin', 'Alpha', 'Siswa Tidak Hadir', 'Catatan'];
             const rows = allJournals.map((j, i) => [
                 i + 1, j.tahunPelajaran || schoolConfig.schoolInfo.tahunPelajaran, j.semester || schoolConfig.schoolInfo.semester,
                 formatDateIndo(j.tanggal), j.namaGuru, `'${formatNipSpaced(j.nip)}`, j.kelas, (j.jamKe || []).join(', '), j.mapel, j.materi, j.metode || '-',
@@ -4047,9 +4049,35 @@
         // 11. EKSPOR EXCEL (CSV) & CETAK PDF DINAMIS SESUAI PEJABAT ADMIN
         // =============================================================
         function downloadCSVFile(filename, headers, rows) {
-            const csvContent = '\uFEFF' + [
-                headers.join(','),
-                ...rows.map(r => r.map(val => `"${String(val ?? '').replace(/"/g, '""').replace(/\n/g, ' ')}"`).join(','))
+            // Ubah ekstensi .csv menjadi .xlsx secara otomatis
+            const xlsxFilename = String(filename || 'Laporan').replace(/\.csv$/i, '') + '.xlsx';
+
+            // Jika library SheetJS berhasil dimuat, buat file .xlsx asli
+            if (typeof XLSX !== 'undefined') {
+                const sheetData = [headers, ...rows];
+                const ws = XLSX.utils.aoa_to_sheet(sheetData);
+
+                // Atur lebar kolom otomatis agar teks tidak terpotong
+                ws['!cols'] = headers.map((header, colIdx) => {
+                    let maxLen = String(header || '').length;
+                    rows.forEach(row => {
+                        const cellVal = String(row[colIdx] ?? '');
+                        if (cellVal.length > maxLen) maxLen = cellVal.length;
+                    });
+                    return { wch: Math.min(Math.max(maxLen + 2, 5), 45) };
+                });
+
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Data Jurnal');
+                XLSX.writeFile(wb, xlsxFilename);
+                showToast(`File ${xlsxFilename} berhasil diunduh!`, 'success');
+                return;
+            }
+
+            // Cadangan (fallback) CSV jika sedang offline dan library gagal dimuat
+            const csvContent = '\uFEFFsep=;\n' + [
+                headers.join(';'),
+                ...rows.map(r => r.map(val => `"${String(val ?? '').replace(/"/g, '""').replace(/\n/g, ' ')}"`).join(';'))
             ].join('\n');
 
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -4061,7 +4089,7 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast(`File ${filename} berhasil diunduh!`, 'success');
+            showToast(`File ${filename} berhasil diunduh (mode CSV)!`, 'info');
         }
 
         function buildMetaTable(rows) {
@@ -4181,7 +4209,7 @@
             if (!requireProFeature('Ekspor Excel (CSV) Jurnal Guru')) return;
             const list = getGuruFilteredJournals();
             if (list.length === 0) return showToast('Tidak ada data untuk diunduh.', 'error');
-            const headers = ['No', 'Tanggal', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Materi Pembelajaran', 'Metode/Media', 'Hadir', 'Sakit', 'Izin', 'Alpha', 'Nama Siswa Tidak Hadir', 'Catatan'];
+            const headers = ['No', 'Hari/Tanggal', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Tujuan Pembelajaran/Materi', 'Strategi/Model/Metode', 'Hadir', 'Sakit', 'Izin', 'Alpha', 'Nama Siswa Tidak Hadir', 'Catatan'];
             const rows = list.map((j, idx) => [
                 idx + 1, formatDateIndo(j.tanggal), j.kelas, (j.jamKe || []).join(', '), j.mapel, j.materi, j.metode || '-',
                 j.hadir, j.sakit, j.izin, j.alpha,
@@ -4212,15 +4240,15 @@
                     ['Semester', info.semester || 'Ganjil'],
                     ['Jumlah Catatan', `${list.length} Jurnal`]
                 ]),
-                headers: ['No', 'Hari/Tanggal', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Materi Pembelajaran', 'Metode/Media', 'Presensi', 'Siswa Tidak Hadir', 'Catatan'],
+                headers: ['No', 'Hari/Tanggal', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Tujuan Pembelajaran/Materi', 'Strategi/Model/Metode', 'Presensi', 'Siswa Tidak Hadir', 'Catatan'],
                 colWidths: [
                     '3.5%',  // 1. No
                     '11.5%', // 2. Hari/Tanggal
                     '5.5%',  // 3. Kelas
                     '5.5%',  // 4. Jam Ke
                     '11%',   // 5. Mata Pelajaran
-                    '20%',   // 6. Materi Pembelajaran
-                    '12%',   // 7. Metode/Media
+                    '20%',   // 6. Tujuan Pembelajaran/Materi
+                    '12%',   // 7. Strategi/Model/Metode
                     '9%',    // 8. Presensi
                     '12%',   // 9. Siswa Tidak Hadir
                     '10%'    // 10. Catatan
@@ -4241,7 +4269,7 @@
             if (!requireProFeature('Ekspor Rekapitulasi Jurnal Mengajar (CSV)')) return;
             const list = getKepsekDateFilteredJournals();
             if (list.length === 0) return showToast('Tidak ada data untuk diunduh.', 'error');
-            const headers = ['No', 'Tanggal', 'Nama Guru', 'NIP', 'Kelas', 'Jam Ke', 'Mapel', 'Materi', 'Metode/Media', 'Hadir', 'Sakit', 'Izin', 'Alpha', 'Siswa Tidak Hadir'];
+            const headers = ['No', 'Tanggal', 'Nama Guru', 'NIP', 'Kelas', 'Jam Ke', 'Mapel', 'Materi', 'Strategi/Model/Metode', 'Hadir', 'Sakit', 'Izin', 'Alpha', 'Siswa Tidak Hadir'];
             const rows = list.map((j, i) => [
                 i + 1, formatDateIndo(j.tanggal), j.namaGuru, `'${formatNipSpaced(j.nip)}`, j.kelas, (j.jamKe || []).join(', '), j.mapel, j.materi, j.metode || '-',
                 j.hadir, j.sakit, j.izin, j.alpha,
@@ -4278,18 +4306,18 @@
                     ['Semester', info.semester || 'Ganjil'],
                     ['Total Jurnal Masuk', `${list.length} Jurnal`]
                 ]),
-                headers: ['No', 'Hari/Tanggal', 'Nama Guru', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Materi', 'Metode/Media', 'Presensi', 'Siswa Tidak Hadir'],
+                headers: ['No', 'Hari/Tanggal', 'Nama Guru', 'Kelas', 'Jam Ke', 'Mata Pelajaran', 'Tujuan Pembelajaran/Materi', 'Strategi/Model/Metode', 'Presensi', 'Siswa Tidak Hadir'],
                 colWidths: [
-                    '3.5%',  // 1. No
-                    '11.5%', // 2. Hari/Tanggal
+                    '2.5%',  // 1. No
+                    '13%', // 2. Hari/Tanggal
                     '13%',   // 3. Nama Guru
-                    '5%',    // 4. Kelas
-                    '5%',    // 5. Jam Ke
+                    '4%',    // 4. Kelas
+                    '5.5%',    // 5. Jam Ke
                     '10%',   // 6. Mata Pelajaran
-                    '18%',   // 7. Materi
-                    '11%',   // 8. Metode/Media
+                    '17%',   // 7. Tujuan Pembelajaran/Materi
+                    '12.5%',   // 8. Strategi/Model/Metode
                     '9%',    // 9. Presensi
-                    '14%'    // 10. Siswa Tidak Hadir
+                    '13.5%'    // 10. Siswa Tidak Hadir
                 ],
                 rows: list.map((j, i) => [
                     i + 1, formatDateIndo(j.tanggal), j.namaGuru, j.kelas, (j.jamKe || []).join(', '), j.mapel, j.materi, j.metode || '-',
@@ -4311,8 +4339,9 @@
 
             const selectedClass = document.getElementById('kr-filter-kelas').value;
             const targetClasses = selectedClass ? [selectedClass] : getClassList();
-            const headers = ['Hari/Tanggal', 'Kelas', 'Jam Ke', 'Status KBM', 'Mata Pelajaran', 'Nama Guru', 'Materi'];
+            const headers = ['No', 'Hari/Tanggal', 'Jam Ke', 'Guru Pengajar', 'Mata Pelajaran', 'Tujuan Pembelajaran/Materi', 'Presensi', 'Siswa Tidak Hadir'];
             const rows = [];
+            let rowNo = 1;
 
             activeDates.forEach(tgl => {
                 const dayJournals = allJournals.filter(j => j.tanggal === tgl);
@@ -4321,12 +4350,41 @@
                     periodsDay.forEach(jam => {
                         const matched = dayJournals.find(j => j.kelas === kelas && Array.isArray(j.jamKe) && j.jamKe.includes(jam));
                         const nonKbm = getNonKbmForDateAndPeriod(tgl, jam);
+                        const jamLabel = selectedClass ? String(jam) : `${jam} (${kelas})`;
+
                         if (matched) {
-                            rows.push([formatDateIndo(tgl), kelas, String(jam), 'TERISI', matched.mapel, matched.namaGuru, matched.materi]);
+                            rows.push([
+                                rowNo++,
+                                formatDateIndo(tgl),
+                                jamLabel,
+                                matched.namaGuru,
+                                matched.mapel,
+                                matched.materi,
+                                `H:${matched.hadir} S:${matched.sakit} I:${matched.izin} A:${matched.alpha}`,
+                                (matched.absentList || []).map(a => `${a.nama} (${a.status})`).join(', ') || 'Nihil'
+                            ]);
                         } else if (nonKbm) {
-                            rows.push([formatDateIndo(tgl), kelas, String(jam), 'NON-KBM', '-', '-', nonKbm.keterangan]);
+                            rows.push([
+                                rowNo++,
+                                formatDateIndo(tgl),
+                                jamLabel,
+                                '-',
+                                'Kegiatan Non-KBM',
+                                nonKbm.keterangan,
+                                '-',
+                                '-'
+                            ]);
                         } else {
-                            rows.push([formatDateIndo(tgl), kelas, String(jam), 'JAM KOSONG', '-', '-', 'Belum ada jurnal masuk']);
+                            rows.push([
+                                rowNo++,
+                                formatDateIndo(tgl),
+                                jamLabel,
+                                '-',
+                                'JAM KOSONG',
+                                'Belum ada jurnal mengajar',
+                                '-',
+                                '-'
+                            ]);
                         }
                     });
                 });
@@ -4460,16 +4518,16 @@
                     ['Semester', info.semester || 'Ganjil'],
                     ['Persentase KBM', `${persentaseKbm}% (${filledSlots}/${effectiveSlots} JP)`]
                 ]),
-                headers: ['No', 'Hari/Tanggal', 'Jam Ke', 'Guru Pengajar', 'Mata Pelajaran', 'Materi Pembelajaran', 'Presensi', 'Siswa Tidak Hadir'],
+                headers: ['No', 'Hari/Tanggal', 'Jam Ke', 'Guru Pengajar', 'Mata Pelajaran', 'Tujuan Pembelajaran/Materi', 'Presensi', 'Siswa Tidak Hadir'],
                 colWidths: [
-                    '4%',   // 1. No
-                    '13%',  // 2. Hari/Tanggal
-                    '7%',   // 3. Jam Ke
+                    '3%',   // 1. No
+                    '14.5%',  // 2. Hari/Tanggal
+                    '5.5%',   // 3. Jam Ke
                     '16%',  // 4. Guru Pengajar
                     '12%',  // 5. Mata Pelajaran
-                    '24%',  // 6. Materi Pembelajaran
+                    '24%',  // 6. Tujuan Pembelajaran/Materi
                     '10%',  // 7. Presensi
-                    '14%'   // 8. Siswa Tidak Hadir
+                    '15%'   // 8. Siswa Tidak Hadir
                 ],
                 rows,
                 signRole: rightSignRole,
